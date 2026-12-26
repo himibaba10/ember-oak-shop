@@ -28,5 +28,35 @@ function eo_enqueue_block_styles() {
 			'path'   => get_theme_file_path( 'assets/css/button.css' ),
 		)
 	);
+
+	wp_enqueue_block_style(
+		'core/image',
+		array(
+			'handle' => 'eo-hero',
+			'src'    => get_theme_file_uri( 'assets/css/hero.css' ),
+			'path'   => get_theme_file_path( 'assets/css/hero.css' ),
+		)
+	);
 }
 add_action( 'init', 'eo_enqueue_block_styles' );
+
+/**
+ * Ask the browser to fetch the large centre photo of the hero first.
+ *
+ * @param string $content Rendered Image block.
+ * @param array  $block   Parsed block data.
+ * @return string
+ */
+function eo_prioritise_hero_image( $content, $block ) {
+	if ( ! str_contains( $block['attrs']['className'] ?? '', 'eo-arch--3' ) ) {
+		return $content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $content );
+	if ( $tags->next_tag( 'img' ) ) {
+		$tags->set_attribute( 'fetchpriority', 'high' );
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'eo_prioritise_hero_image', 10, 2 );

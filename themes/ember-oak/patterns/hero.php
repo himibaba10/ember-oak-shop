@@ -3,7 +3,7 @@
  * Title: Hero
  * Slug: ember-oak/hero
  * Categories: banner
- * Description: Homepage opening with a headline, intro text and two buttons.
+ * Description: Homepage opening with a headline, intro text, two buttons and five arch photos.
  *
  * @package ember-oak
  */
@@ -44,5 +44,29 @@
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->
+
+	<!-- wp:group {"className":"eo-shelf","style":{"spacing":{"margin":{"top":"72px"},"blockGap":"var:preset|spacing|40"},"border":{"bottom":{"color":"var:preset|color|line-strong","style":"solid","width":"1px"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center","verticalAlignment":"bottom"}} -->
+	<div class="wp-block-group eo-shelf" style="border-bottom-color:var(--wp--preset--color--line-strong);border-bottom-style:solid;border-bottom-width:1px;margin-top:72px">
+		<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"eo-arch eo-arch\u002d\u002d1","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|arch","topRight":"var:preset|border-radius|arch","bottomLeft":"0px","bottomRight":"0px"}}}} -->
+		<figure class="wp-block-image size-full has-custom-border eo-arch eo-arch--1"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/amber-jars.avif' ) ); ?>" alt="<?php esc_attr_e( 'Two amber glass candle jars on craft paper', 'ember-oak' ); ?>" style="border-top-left-radius:var(--wp--preset--border-radius--arch);border-top-right-radius:var(--wp--preset--border-radius--arch);border-bottom-left-radius:0px;border-bottom-right-radius:0px"/></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"eo-arch eo-arch\u002d\u002d2","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|arch","topRight":"var:preset|border-radius|arch","bottomLeft":"0px","bottomRight":"0px"}}}} -->
+		<figure class="wp-block-image size-full has-custom-border eo-arch eo-arch--2"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/rose-jar.avif' ) ); ?>" alt="<?php esc_attr_e( 'Amber candle jar beside a dried rose on a warm brown background', 'ember-oak' ); ?>" style="border-top-left-radius:var(--wp--preset--border-radius--arch);border-top-right-radius:var(--wp--preset--border-radius--arch);border-bottom-left-radius:0px;border-bottom-right-radius:0px"/></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"eo-arch eo-arch\u002d\u002d3","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|arch","topRight":"var:preset|border-radius|arch","bottomLeft":"0px","bottomRight":"0px"}}}} -->
+		<figure class="wp-block-image size-full has-custom-border eo-arch eo-arch--3"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/wood-candle.avif' ) ); ?>" alt="<?php esc_attr_e( 'Lit candle in a glass jar on a wooden table', 'ember-oak' ); ?>" style="border-top-left-radius:var(--wp--preset--border-radius--arch);border-top-right-radius:var(--wp--preset--border-radius--arch);border-bottom-left-radius:0px;border-bottom-right-radius:0px"/></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"eo-arch eo-arch\u002d\u002d4","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|arch","topRight":"var:preset|border-radius|arch","bottomLeft":"0px","bottomRight":"0px"}}}} -->
+		<figure class="wp-block-image size-full has-custom-border eo-arch eo-arch--4"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/autumn-jar.avif' ) ); ?>" alt="<?php esc_attr_e( 'Candle in a clear jar with autumn berries, seen from above', 'ember-oak' ); ?>" style="border-top-left-radius:var(--wp--preset--border-radius--arch);border-top-right-radius:var(--wp--preset--border-radius--arch);border-bottom-left-radius:0px;border-bottom-right-radius:0px"/></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"eo-arch eo-arch\u002d\u002d5","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|arch","topRight":"var:preset|border-radius|arch","bottomLeft":"0px","bottomRight":"0px"}}}} -->
+		<figure class="wp-block-image size-full has-custom-border eo-arch eo-arch--5"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/flame-dark.avif' ) ); ?>" alt="<?php esc_attr_e( 'A candle flame glowing in a dark room', 'ember-oak' ); ?>" style="border-top-left-radius:var(--wp--preset--border-radius--arch);border-top-right-radius:var(--wp--preset--border-radius--arch);border-bottom-left-radius:0px;border-bottom-right-radius:0px"/></figure>
+		<!-- /wp:image -->
+	</div>
+	<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

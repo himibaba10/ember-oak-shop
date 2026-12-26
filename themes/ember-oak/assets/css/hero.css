@@ -1,0 +1,50 @@
+/* Arch shelf: sizes that shrink with the screen, which block settings cannot express. */
+.eo-shelf .eo-arch {
+	flex: 0 1 180px;
+	min-width: 0;
+	height: min(300px, 27vw);
+	margin: 0;
+}
+
+.eo-shelf .eo-arch--2,
+.eo-shelf .eo-arch--4 {
+	height: min(380px, 34vw);
+}
+
+.eo-shelf .eo-arch--3 {
+	flex-basis: 220px;
+	height: min(470px, 42vw);
+}
+
+.eo-shelf .eo-arch img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Crop position: keep the candle in view. */
+.eo-shelf .eo-arch--1 img {
+	object-position: 35% 50%;
+}
+
+.eo-shelf .eo-arch--3 img {
+	object-position: 72% 62%;
+}
+
+/* Phones: show the middle three. */
+@media (max-width: 599px) {
+	.eo-shelf .eo-arch--1,
+	.eo-shelf .eo-arch--5 {
+		display: none;
+	}
+
+	.eo-shelf .eo-arch--2,
+	.eo-shelf .eo-arch--4 {
+		height: 44vw;
+	}
+
+	.eo-shelf .eo-arch--3 {
+		height: 56vw;
+	}
+}
