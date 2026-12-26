@@ -1,0 +1,138 @@
+/* Ember & Oak — generated from tokens.json */
+
+:root, [data-theme="light"] {
+  --surface: #FAF5EC;
+  --surface-raised: #FFFDF8;
+  --surface-sunken: #F0E7D8;
+  --ink: #2A1F17;
+  --ink-muted: #65544A;
+  --brand: #4A3426;
+  --on-brand: #FAF5EC;
+  --ember: #B84A14;
+  --on-ember: #FFFFFF;
+  --ember-text: #A33F0C;
+  --ember-soft: #F6DCC8;
+  --sage: #4E6340;
+  --sage-soft: #DDE5D0;
+  --line: #E2D6C3;
+  --line-strong: #8A7664;
+  --focus: #1B4F9C;
+  --success: #3C6B33;
+  --success-soft: #DDE9D3;
+  --danger: #A3281C;
+  --danger-soft: #F6D9D4;
+  --warning: #8A5A00;
+  --warning-soft: #F8E7BF;
+  --shadow-card: 0 1px 2px rgba(42, 31, 23, 0.08), 0 4px 12px rgba(42, 31, 23, 0.06);
+  --shadow-lift: 0 2px 4px rgba(42, 31, 23, 0.10), 0 12px 28px rgba(42, 31, 23, 0.12);
+}
+
+[data-theme="dark"] {
+  --surface: #1C1612;
+  --surface-raised: #261E18;
+  --surface-sunken: #140F0C;
+  --ink: #F4EBDD;
+  --ink-muted: #BDAB97;
+  --brand: #EBDAC0;
+  --on-brand: #2A1F17;
+  --ember: #F08A4B;
+  --on-ember: #1C1612;
+  --ember-text: #F4A370;
+  --ember-soft: #4A2A1A;
+  --sage: #A9BF97;
+  --sage-soft: #2C3825;
+  --line: #3A2F27;
+  --line-strong: #8F7B68;
+  --focus: #8DB6F2;
+  --success: #9CCB8E;
+  --success-soft: #25331F;
+  --danger: #F19A8F;
+  --danger-soft: #4A211C;
+  --warning: #E8B857;
+  --warning-soft: #42320F;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.55), 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-arch: 999px;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.h1 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.lead {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 400;
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 27px;
+  font-weight: 400;
+}
+
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}

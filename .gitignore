@@ -1,0 +1,15 @@
+# Ignore everything in wp-content, then allow only what belongs to this project.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/ember-oak-design/
+!/themes/
+/themes/*
+!/themes/ember-oak/
+!/plugins/
+/plugins/*
+!/plugins/ember-oak-blocks/
+
+node_modules/
+*.log
