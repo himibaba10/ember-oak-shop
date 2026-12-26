@@ -2,6 +2,7 @@
 /*
 !/.gitignore
 !/.gitattributes
+!/.prettierignore
 !/README.md
 !/ember-oak-design/
 !/themes/

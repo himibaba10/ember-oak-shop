@@ -1,0 +1,15 @@
+/* Header layout that block settings cannot express: it depends on screen width. */
+
+/* Phones: keep the menu button next to the cart. */
+@media (max-width: 599px) {
+	.eo-header .wp-block-navigation {
+		margin-left: auto;
+	}
+}
+
+/* Narrow tablets: tighten the menu so the header stays on one line. */
+@media (min-width: 600px) and (max-width: 699px) {
+	.eo-header .wp-block-navigation .wp-block-navigation__container {
+		gap: var(--wp--preset--spacing--30);
+	}
+}
