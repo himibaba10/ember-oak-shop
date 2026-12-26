@@ -37,6 +37,15 @@ function eo_enqueue_block_styles() {
 			'path'   => get_theme_file_path( 'assets/css/hero.css' ),
 		)
 	);
+
+	wp_enqueue_block_style(
+		'core/group',
+		array(
+			'handle' => 'eo-scents',
+			'src'    => get_theme_file_uri( 'assets/css/scents.css' ),
+			'path'   => get_theme_file_path( 'assets/css/scents.css' ),
+		)
+	);
 }
 add_action( 'init', 'eo_enqueue_block_styles' );
 

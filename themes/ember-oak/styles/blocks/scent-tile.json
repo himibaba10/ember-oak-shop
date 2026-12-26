@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Scent tile",
+	"slug": "scent-tile",
+	"blockTypes": ["core/group"],
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--surface-raised)",
+			"text": "var(--wp--preset--color--ink-muted)"
+		},
+		"border": {
+			"color": "var(--wp--preset--color--line)",
+			"style": "solid",
+			"width": "1px",
+			"radius": "var(--wp--preset--border-radius--lg)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--preset--spacing--60)",
+				"right": "var(--wp--preset--spacing--60)",
+				"bottom": "var(--wp--preset--spacing--60)",
+				"left": "var(--wp--preset--spacing--60)"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--ink)"
+				}
+			}
+		}
+	}
+}

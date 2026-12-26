@@ -1,0 +1,35 @@
+/* Scent tiles: layout and decoration that the block style cannot express. */
+/* The card itself must be a Stack block. WordPress adds a number to the style class
+   on the front end, hence the "contains" selector. */
+
+/* The small arch at the top of each tile. */
+.wp-block-group[class*="is-style-scent-tile"]::before {
+	content: "";
+	width: 40px;
+	height: 56px;
+	margin-bottom: var(--wp--preset--spacing--20);
+	border-radius: 999px 999px 0 0;
+	background: var(--wp--preset--color--ember);
+}
+
+/* Arch colour follows the tile's position in the grid. */
+.eo-scents > :nth-child(2)[class*="is-style-scent-tile"]::before,
+.eo-scents > :nth-child(2) [class*="is-style-scent-tile"]::before {
+	background: var(--wp--preset--color--sage);
+}
+
+.eo-scents > :nth-child(3)[class*="is-style-scent-tile"]::before,
+.eo-scents > :nth-child(3) [class*="is-style-scent-tile"]::before {
+	background: var(--wp--preset--color--brand);
+}
+
+.eo-scents > :nth-child(4)[class*="is-style-scent-tile"]::before,
+.eo-scents > :nth-child(4) [class*="is-style-scent-tile"]::before {
+	background: var(--wp--preset--color--ember-text);
+}
+
+/* Editor only: it wraps each synced pattern in an extra box, so pass the grid's
+   equal height on to the card inside. The front end has no such box. */
+.eo-scents > .wp-block-block {
+	display: grid;
+}

@@ -9,9 +9,9 @@
  */
 
 ?>
-<!-- wp:group {"templateLock":"contentOnly","align":"full","className":"eo-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<!-- wp:group {"templateLock":"contentOnly","align":"full","className":"eo-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"0"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
 <div class="wp-block-group alignfull eo-hero"
-	style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">
+	style="padding-top:var(--wp--preset--spacing--80);padding-bottom:0">
 	<!-- wp:paragraph {"className":"is-style-eyebrow","style":{"typography":{"textAlign":"center"}}} -->
 	<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e('New for autumn', 'ember-oak'); ?></p>
 	<!-- /wp:paragraph -->
