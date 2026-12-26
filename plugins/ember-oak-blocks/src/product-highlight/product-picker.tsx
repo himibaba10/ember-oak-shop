@@ -1,17 +1,22 @@
 import { ComboboxControl, Notice, Spinner } from '@wordpress/components';
 import formatPrice from '../utils/format-price';
-import useProducts from '../hooks/use-products';
+import type { StoreProduct } from '../types';
 import { decodeEntities } from '@wordpress/html-entities';
 import { __, sprintf } from '@wordpress/i18n';
 
 interface Props {
+	products: StoreProduct[] | null;
+	failed: boolean;
 	productId?: number;
 	onChange: ( productId?: number ) => void;
 }
 
-export default function ProductPicker( { productId, onChange }: Props ) {
-	const { products, failed } = useProducts();
-
+export default function ProductPicker( {
+	products,
+	failed,
+	productId,
+	onChange,
+}: Props ) {
 	if ( failed ) {
 		return (
 			<Notice status="error" isDismissible={ false }>

@@ -1,9 +1,5 @@
 import type { BlockEditProps } from '@wordpress/blocks';
-import type {
-	MediaItem,
-	ProductHighlightAttributes,
-	RichTextValue,
-} from '../types';
+import type { MediaItem, ProductHighlightAttributes } from '../types';
 import {
 	BlockControls,
 	InspectorControls,
@@ -17,6 +13,10 @@ import { __, sprintf } from '@wordpress/i18n';
 import ProductPicker from './product-picker';
 import getImageAttributes from '../utils/get-image-attributes';
 import getNoteTexts from '../utils/get-note-texts';
+import getPlainText from '../utils/get-plain-text';
+import formatPrice from '../utils/format-price';
+import useProducts from '../hooks/use-products';
+import { decodeEntities } from '@wordpress/html-entities';
 
 const NOTE_COUNT = 3;
 
@@ -30,21 +30,35 @@ export default function Edit( {
 		mediaUrl,
 		mediaAlt,
 		eyebrow,
-		title,
 		description,
 		notes,
-		price,
 		buttonText,
 	} = attributes;
 
 	const selectImage = ( media: MediaItem ) =>
 		setAttributes( getImageAttributes( media ) );
 
+	const { products, failed } = useProducts();
+	const product = products?.find( ( item ) => item.id === productId );
+
+	// The block's own photo wins; otherwise preview the product's.
+	const photoUrl = mediaUrl || product?.images[ 0 ]?.src;
+	const photoAlt = mediaUrl ? mediaAlt : product?.images[ 0 ]?.alt;
+
+	const resetImage = () =>
+		setAttributes( {
+			mediaId: undefined,
+			mediaUrl: undefined,
+			mediaAlt: '',
+			mediaWidth: undefined,
+			mediaHeight: undefined,
+		} );
+
 	// Always show three note fields, whatever is stored.
 	const noteTexts = getNoteTexts( notes, NOTE_COUNT );
 
 	// Never change the array in place: build a new one so React sees the change.
-	const updateNote = ( index: number, value: RichTextValue ) => {
+	const updateNote = ( index: number, value: string ) => {
 		setAttributes( {
 			notes: noteTexts.map( ( text, i ) => ( {
 				text: i === index ? value : text,
@@ -57,6 +71,8 @@ export default function Edit( {
 			<InspectorControls>
 				<PanelBody title={ __( 'WooCommerce product', 'ember-oak' ) }>
 					<ProductPicker
+						products={ products }
+						failed={ failed }
 						productId={ productId }
 						onChange={ ( value ) =>
 							setAttributes( { productId: value } )
@@ -65,7 +81,7 @@ export default function Edit( {
 				</PanelBody>
 			</InspectorControls>
 
-			{ mediaUrl && (
+			{ photoUrl && (
 				<BlockControls group="other">
 					<MediaReplaceFlow
 						mediaId={ mediaId }
@@ -73,14 +89,20 @@ export default function Edit( {
 						allowedTypes={ [ 'image' ] }
 						accept="image/*"
 						onSelect={ selectImage }
+						onReset={ mediaUrl ? resetImage : undefined }
+						name={
+							mediaUrl
+								? __( 'Replace', 'ember-oak' )
+								: __( 'Use my own photo', 'ember-oak' )
+						}
 					/>
 				</BlockControls>
 			) }
 
 			<div { ...useBlockProps( { className: 'eo-highlight' } ) }>
 				<div className="eo-highlight__media">
-					{ mediaUrl ? (
-						<img src={ mediaUrl } alt={ mediaAlt } />
+					{ photoUrl ? (
+						<img src={ photoUrl } alt={ photoAlt } />
 					) : (
 						<MediaPlaceholder
 							labels={ {
@@ -104,16 +126,12 @@ export default function Edit( {
 						placeholder={ __( 'Candle of the month', 'ember-oak' ) }
 						allowedFormats={ [] }
 					/>
-					<RichText
-						tagName="h2"
-						className="eo-highlight__title"
-						value={ title }
-						onChange={ ( value ) =>
-							setAttributes( { title: value } )
-						}
-						placeholder={ __( 'Candle name', 'ember-oak' ) }
-						allowedFormats={ [] }
-					/>
+					{ /* Name and price belong to the product, so they are not typed here. */ }
+					<h2 className="eo-highlight__title">
+						{ product
+							? decodeEntities( product.name )
+							: __( 'Choose a product', 'ember-oak' ) }
+					</h2>
 					<RichText
 						tagName="p"
 						className="eo-highlight__text"
@@ -121,7 +139,11 @@ export default function Edit( {
 						onChange={ ( value ) =>
 							setAttributes( { description: value } )
 						}
-						placeholder={ __( 'Short description', 'ember-oak' ) }
+						placeholder={
+							( product &&
+								getPlainText( product.short_description ) ) ||
+							__( 'Short description', 'ember-oak' )
+						}
 					/>
 					<ul className="eo-highlight__notes">
 						{ noteTexts.map( ( text, index ) => (
@@ -142,16 +164,11 @@ export default function Edit( {
 						) ) }
 					</ul>
 					<div className="eo-highlight__buy">
-						<RichText
-							tagName="span"
-							className="eo-highlight__price"
-							value={ price }
-							onChange={ ( value ) =>
-								setAttributes( { price: value } )
-							}
-							placeholder={ __( 'Price', 'ember-oak' ) }
-							allowedFormats={ [] }
-						/>
+						{ product && (
+							<span className="eo-highlight__price">
+								{ formatPrice( product.prices ) }
+							</span>
+						) }
 						<RichText
 							tagName="span"
 							className="eo-highlight__button wp-element-button"

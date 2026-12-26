@@ -4,7 +4,7 @@ import type { RichTextData } from '@wordpress/rich-text';
 export type RichTextValue = string | RichTextData;
 
 export interface Note {
-	text: RichTextValue;
+	text: string;
 }
 
 /**
@@ -18,10 +18,25 @@ export type ProductHighlightAttributes = {
 	mediaAlt: string;
 	mediaWidth?: number;
 	mediaHeight?: number;
+	eyebrow: string;
+	description: string;
+	notes: Note[];
+	buttonText: string;
+	align: string;
+};
+
+/** The static version's attributes, read from its saved HTML. */
+export type LegacyAttributes = {
+	productId?: number;
+	mediaId?: number;
+	mediaUrl?: string;
+	mediaAlt: string;
+	mediaWidth?: number;
+	mediaHeight?: number;
 	eyebrow?: RichTextValue;
 	title?: RichTextValue;
 	description?: RichTextValue;
-	notes: Note[];
+	notes: { text: RichTextValue }[];
 	price?: RichTextValue;
 	buttonText?: RichTextValue;
 	buttonUrl: string;
@@ -39,6 +54,8 @@ export interface StorePrices {
 export interface StoreProduct {
 	id: number;
 	name: string;
+	short_description: string;
+	images: { src: string; alt: string }[];
 	prices: StorePrices;
 }
 

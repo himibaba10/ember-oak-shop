@@ -1,9 +1,6 @@
-import type { Note, RichTextValue } from '../types';
+import type { Note } from '../types';
 
-export default function getNoteTexts(
-	notes: Note[],
-	count: number
-): RichTextValue[] {
+export default function getNoteTexts( notes: Note[], count: number ): string[] {
 	return Array.from(
 		{ length: count },
 		( _, index ) => notes[ index ]?.text ?? ''

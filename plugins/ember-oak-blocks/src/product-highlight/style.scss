@@ -97,6 +97,11 @@
 		padding: var(--wp--preset--spacing--50);
 	}
 
+	// The product's description arrives wrapped in paragraphs.
+	div.eo-highlight__text p {
+		margin: 0;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 
 		.eo-highlight__button {

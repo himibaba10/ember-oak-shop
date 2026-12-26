@@ -31,17 +31,7 @@ return array(
 				'type' => 'number'
 			),
 			'mediaUrl' => array(
-				'type' => 'string',
-				'source' => 'attribute',
-				'selector' => 'img',
-				'attribute' => 'src'
-			),
-			'mediaAlt' => array(
-				'type' => 'string',
-				'source' => 'attribute',
-				'selector' => 'img',
-				'attribute' => 'alt',
-				'default' => ''
+				'type' => 'string'
 			),
 			'mediaWidth' => array(
 				'type' => 'number'
@@ -49,56 +39,33 @@ return array(
 			'mediaHeight' => array(
 				'type' => 'number'
 			),
-			'eyebrow' => array(
-				'type' => 'rich-text',
-				'source' => 'rich-text',
-				'selector' => '.eo-highlight__eyebrow'
+			'mediaAlt' => array(
+				'type' => 'string',
+				'default' => ''
 			),
-			'title' => array(
-				'type' => 'rich-text',
-				'source' => 'rich-text',
-				'selector' => '.eo-highlight__title'
+			'eyebrow' => array(
+				'type' => 'string',
+				'default' => ''
 			),
 			'description' => array(
-				'type' => 'rich-text',
-				'source' => 'rich-text',
-				'selector' => '.eo-highlight__text'
+				'type' => 'string',
+				'default' => ''
 			),
 			'notes' => array(
 				'type' => 'array',
-				'source' => 'query',
-				'selector' => '.eo-highlight__notes li',
-				'query' => array(
-					'text' => array(
-						'type' => 'rich-text',
-						'source' => 'rich-text'
-					)
-				),
 				'default' => array(
 					
 				)
 			),
-			'price' => array(
-				'type' => 'rich-text',
-				'source' => 'rich-text',
-				'selector' => '.eo-highlight__price'
-			),
 			'buttonText' => array(
-				'type' => 'rich-text',
-				'source' => 'rich-text',
-				'selector' => '.eo-highlight__button'
-			),
-			'buttonUrl' => array(
 				'type' => 'string',
-				'source' => 'attribute',
-				'selector' => '.eo-highlight__button',
-				'attribute' => 'href',
-				'default' => '#'
+				'default' => ''
 			),
 			'align' => array(
 				'type' => 'string',
 				'default' => 'wide'
 			)
-		)
+		),
+		'render' => 'file:./render.php'
 	)
 );

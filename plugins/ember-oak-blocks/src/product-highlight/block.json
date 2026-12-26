@@ -23,17 +23,7 @@
 			"type": "number"
 		},
 		"mediaUrl": {
-			"type": "string",
-			"source": "attribute",
-			"selector": "img",
-			"attribute": "src"
-		},
-		"mediaAlt": {
-			"type": "string",
-			"source": "attribute",
-			"selector": "img",
-			"attribute": "alt",
-			"default": ""
+			"type": "string"
 		},
 		"mediaWidth": {
 			"type": "number"
@@ -41,53 +31,30 @@
 		"mediaHeight": {
 			"type": "number"
 		},
-		"eyebrow": {
-			"type": "rich-text",
-			"source": "rich-text",
-			"selector": ".eo-highlight__eyebrow"
+		"mediaAlt": {
+			"type": "string",
+			"default": ""
 		},
-		"title": {
-			"type": "rich-text",
-			"source": "rich-text",
-			"selector": ".eo-highlight__title"
+		"eyebrow": {
+			"type": "string",
+			"default": ""
 		},
 		"description": {
-			"type": "rich-text",
-			"source": "rich-text",
-			"selector": ".eo-highlight__text"
+			"type": "string",
+			"default": ""
 		},
 		"notes": {
 			"type": "array",
-			"source": "query",
-			"selector": ".eo-highlight__notes li",
-			"query": {
-				"text": {
-					"type": "rich-text",
-					"source": "rich-text"
-				}
-			},
 			"default": []
 		},
-		"price": {
-			"type": "rich-text",
-			"source": "rich-text",
-			"selector": ".eo-highlight__price"
-		},
 		"buttonText": {
-			"type": "rich-text",
-			"source": "rich-text",
-			"selector": ".eo-highlight__button"
-		},
-		"buttonUrl": {
 			"type": "string",
-			"source": "attribute",
-			"selector": ".eo-highlight__button",
-			"attribute": "href",
-			"default": "#"
+			"default": ""
 		},
 		"align": {
 			"type": "string",
 			"default": "wide"
 		}
-	}
+	},
+	"render": "file:./render.php"
 }
