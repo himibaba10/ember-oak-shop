@@ -10,15 +10,15 @@
 	"example": {},
 	"supports": {
 		"html": false,
-		"align": [
-			"wide",
-			"full"
-		]
+		"align": [ "wide", "full" ]
 	},
 	"textdomain": "ember-oak",
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",
 	"attributes": {
+		"productId": {
+			"type": "number"
+		},
 		"mediaId": {
 			"type": "number"
 		},

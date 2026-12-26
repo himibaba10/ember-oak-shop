@@ -19,6 +19,9 @@
   "editorScript": "file:./index.js",
   "style": "file:./style-index.css",
   "attributes": {
+    "productId": {
+      "type": "number"
+    },
     "mediaId": {
       "type": "number"
     },

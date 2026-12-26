@@ -16,7 +16,11 @@
 	"dependencies": {
 		"@wordpress/block-editor": "latest",
 		"@wordpress/blocks": "latest",
-		"@wordpress/i18n": "latest"
+		"@wordpress/i18n": "latest",
+		"@wordpress/api-fetch": "latest",
+		"@wordpress/components": "latest",
+		"@wordpress/element": "latest",
+		"@wordpress/html-entities": "latest"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^38.0.1"

@@ -24,6 +24,9 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'style' => 'file:./style-index.css',
 		'attributes' => array(
+			'productId' => array(
+				'type' => 'number'
+			),
 			'mediaId' => array(
 				'type' => 'number'
 			),
