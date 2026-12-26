@@ -97,6 +97,15 @@
 		padding: var(--wp--preset--spacing--50);
 	}
 
+	// Not a button: it can't be clicked, so it doesn't look like one.
+	.eo-highlight__button--sold-out {
+		padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);
+		color: var(--wp--preset--color--ink-muted);
+		border: 1px solid var(--wp--preset--color--line-strong);
+		border-radius: var(--wp--preset--border-radius--md);
+		font-weight: 700;
+	}
+
 	// The product's description arrives wrapped in paragraphs.
 	div.eo-highlight__text p {
 		margin: 0;

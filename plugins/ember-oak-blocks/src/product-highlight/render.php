@@ -42,6 +42,19 @@ if (!$image && $product->get_image_id()) {
 
 $description = '' !== $attributes['description'] ? $attributes['description'] : $product->get_short_description();
 $notes = array_filter(wp_list_pluck($attributes['notes'], 'text'));
+
+// The button depends on what the product allows right now.
+$sold_out = !$product->is_in_stock();
+$can_add = $product->is_type('simple') && $product->is_purchasable() && !$sold_out;
+$button_url = $product->add_to_cart_url(); // An "add" link, or the product page if it can't be added.
+
+if ($can_add) {
+	$button_text = '' !== $attributes['buttonText'] ? $attributes['buttonText'] : __('Add to basket', 'ember-oak');
+} elseif ($product->is_type('variable')) {
+	$button_text = __('Choose options', 'ember-oak');
+} else {
+	$button_text = $product->add_to_cart_text();
+}
 ?>
 <div <?php echo get_block_wrapper_attributes(['class' => 'eo-highlight']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
 	<?php if ($image): ?>
@@ -71,9 +84,11 @@ $notes = array_filter(wp_list_pluck($attributes['notes'], 'text'));
 
 		<div class="eo-highlight__buy">
 			<span class="eo-highlight__price"><?php echo wp_kses_post($product->get_price_html()); ?></span>
-			<?php if ($attributes['buttonText']): ?>
-				<a class="eo-highlight__button wp-element-button"
-					href="<?php echo esc_url(get_permalink($product->get_id())); ?>"><?php echo wp_kses($attributes['buttonText'], []); ?></a>
+			<?php if ($sold_out): ?>
+				<span class="eo-highlight__button eo-highlight__button--sold-out"><?php esc_html_e('Sold out', 'ember-oak'); ?></span>
+			<?php else: ?>
+				<a class="eo-highlight__button wp-element-button" href="<?php echo esc_url($button_url); ?>"
+					rel="nofollow"><?php echo wp_kses($button_text, []); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>
