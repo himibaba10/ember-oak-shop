@@ -13,23 +13,14 @@
 }
 
 /* Arch colour follows the tile's position in the grid. */
-.eo-scents > :nth-child(2)[class*="is-style-scent-tile"]::before,
-.eo-scents > :nth-child(2) [class*="is-style-scent-tile"]::before {
+.eo-scents > :nth-child(2)[class*="is-style-scent-tile"]::before {
 	background: var(--wp--preset--color--sage);
 }
 
-.eo-scents > :nth-child(3)[class*="is-style-scent-tile"]::before,
-.eo-scents > :nth-child(3) [class*="is-style-scent-tile"]::before {
+.eo-scents > :nth-child(3)[class*="is-style-scent-tile"]::before {
 	background: var(--wp--preset--color--brand);
 }
 
-.eo-scents > :nth-child(4)[class*="is-style-scent-tile"]::before,
-.eo-scents > :nth-child(4) [class*="is-style-scent-tile"]::before {
+.eo-scents > :nth-child(4)[class*="is-style-scent-tile"]::before {
 	background: var(--wp--preset--color--ember-text);
-}
-
-/* Editor only: it wraps each synced pattern in an extra box, so pass the grid's
-   equal height on to the card inside. The front end has no such box. */
-.eo-scents > .wp-block-block {
-	display: grid;
 }

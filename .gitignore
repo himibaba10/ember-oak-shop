@@ -5,7 +5,6 @@
 !/.prettierignore
 !/README.md
 !/ember-oak-design/
-!/content/
 !/themes/
 /themes/*
 !/themes/ember-oak/
