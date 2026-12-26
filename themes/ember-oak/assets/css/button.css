@@ -1,0 +1,14 @@
+/* Button hover transition: theme.json has no setting for transitions. */
+.wp-block-button__link {
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+/* Respect visitors who ask their system to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-button__link {
+		transition: none;
+	}
+}
