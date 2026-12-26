@@ -1,0 +1,26 @@
+<?php
+/**
+ * Plugin Name:       Ember & Oak Blocks
+ * Description:       Custom blocks for the Ember & Oak candle shop.
+ * Version:           0.1.0
+ * Requires at least: 6.9
+ * Requires PHP:      8.1
+ * Author:            Ferdous Ahmed
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       ember-oak
+ *
+ * @package EmberOak
+ */
+
+namespace EmberOak\Blocks;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Register every block found in the build folder.
+ */
+function eo_register_blocks() {
+	wp_register_block_types_from_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
+}
+add_action( 'init', __NAMESPACE__ . '\eo_register_blocks' );

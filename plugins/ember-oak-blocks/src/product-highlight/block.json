@@ -1,0 +1,93 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ember-oak/product-highlight",
+	"version": "0.1.0",
+	"title": "Product Highlight",
+	"category": "widgets",
+	"icon": "store",
+	"description": "Feature one candle with its photo, scent notes and price.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"textdomain": "ember-oak",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"mediaId": {
+			"type": "number"
+		},
+		"mediaUrl": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "img",
+			"attribute": "src"
+		},
+		"mediaAlt": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "img",
+			"attribute": "alt",
+			"default": ""
+		},
+		"mediaWidth": {
+			"type": "number"
+		},
+		"mediaHeight": {
+			"type": "number"
+		},
+		"eyebrow": {
+			"type": "rich-text",
+			"source": "rich-text",
+			"selector": ".eo-highlight__eyebrow"
+		},
+		"title": {
+			"type": "rich-text",
+			"source": "rich-text",
+			"selector": ".eo-highlight__title"
+		},
+		"description": {
+			"type": "rich-text",
+			"source": "rich-text",
+			"selector": ".eo-highlight__text"
+		},
+		"notes": {
+			"type": "array",
+			"source": "query",
+			"selector": ".eo-highlight__notes li",
+			"query": {
+				"text": {
+					"type": "rich-text",
+					"source": "rich-text"
+				}
+			},
+			"default": []
+		},
+		"price": {
+			"type": "rich-text",
+			"source": "rich-text",
+			"selector": ".eo-highlight__price"
+		},
+		"buttonText": {
+			"type": "rich-text",
+			"source": "rich-text",
+			"selector": ".eo-highlight__button"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"source": "attribute",
+			"selector": ".eo-highlight__button",
+			"attribute": "href",
+			"default": "#"
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	}
+}
