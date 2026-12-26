@@ -4,7 +4,12 @@ import useProducts from '../hooks/use-products';
 import { decodeEntities } from '@wordpress/html-entities';
 import { __, sprintf } from '@wordpress/i18n';
 
-export default function ProductPicker( { productId, onChange } ) {
+interface Props {
+	productId?: number;
+	onChange: ( productId?: number ) => void;
+}
+
+export default function ProductPicker( { productId, onChange }: Props ) {
 	const { products, failed } = useProducts();
 
 	if ( failed ) {
@@ -23,7 +28,7 @@ export default function ProductPicker( { productId, onChange } ) {
 	}
 
 	const options = products.map( ( product ) => ( {
-		value: product.id,
+		value: String( product.id ),
 		label: decodeEntities( product.name ),
 	} ) );
 
@@ -33,9 +38,11 @@ export default function ProductPicker( { productId, onChange } ) {
 		<>
 			<ComboboxControl
 				label={ __( 'Product', 'ember-oak' ) }
-				value={ productId ?? null }
+				value={ productId ? String( productId ) : null }
 				options={ options }
-				onChange={ ( value ) => onChange( value ?? undefined ) }
+				onChange={ ( value ) =>
+					onChange( value ? Number( value ) : undefined )
+				}
 			/>
 			{ selected && (
 				<p>

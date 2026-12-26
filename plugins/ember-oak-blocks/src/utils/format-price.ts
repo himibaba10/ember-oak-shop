@@ -1,4 +1,6 @@
-export default function formatPrice( prices ) {
+import type { StorePrices } from '../types';
+
+export default function formatPrice( prices: StorePrices ): string {
 	const unit = prices.currency_minor_unit;
 	const amount = ( Number( prices.price ) / 10 ** unit ).toFixed( unit );
 

@@ -1,6 +1,10 @@
+import type { BlockSaveProps } from '@wordpress/blocks';
+import type { ProductHighlightAttributes } from '../types';
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 
-export default function save( { attributes } ) {
+export default function save( {
+	attributes,
+}: BlockSaveProps< ProductHighlightAttributes > ) {
 	const {
 		mediaId,
 		mediaUrl,

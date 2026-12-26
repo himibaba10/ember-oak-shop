@@ -1,3 +1,9 @@
+import type { BlockEditProps } from '@wordpress/blocks';
+import type {
+	MediaItem,
+	ProductHighlightAttributes,
+	RichTextValue,
+} from '../types';
 import {
 	BlockControls,
 	InspectorControls,
@@ -14,7 +20,10 @@ import getNoteTexts from '../utils/get-note-texts';
 
 const NOTE_COUNT = 3;
 
-export default function Edit( { attributes, setAttributes } ) {
+export default function Edit( {
+	attributes,
+	setAttributes,
+}: BlockEditProps< ProductHighlightAttributes > ) {
 	const {
 		productId,
 		mediaId,
@@ -28,14 +37,14 @@ export default function Edit( { attributes, setAttributes } ) {
 		buttonText,
 	} = attributes;
 
-	const selectImage = ( media ) =>
+	const selectImage = ( media: MediaItem ) =>
 		setAttributes( getImageAttributes( media ) );
 
 	// Always show three note fields, whatever is stored.
 	const noteTexts = getNoteTexts( notes, NOTE_COUNT );
 
 	// Never change the array in place: build a new one so React sees the change.
-	const updateNote = ( index, value ) => {
+	const updateNote = ( index: number, value: RichTextValue ) => {
 		setAttributes( {
 			notes: noteTexts.map( ( text, i ) => ( {
 				text: i === index ? value : text,

@@ -1,4 +1,6 @@
-export default function getImageAttributes( media ) {
+import type { MediaItem } from '../types';
+
+export default function getImageAttributes( media: MediaItem ) {
 	const size = media.sizes?.large ?? media.sizes?.full ?? media;
 
 	return {
