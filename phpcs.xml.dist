@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<ruleset name="Ember and Oak">
+	<description>WordPress coding standards for our theme and blocks.</description>
+
+	<!-- Only our own code. -->
+	<file>themes/ember-oak</file>
+	<file>plugins/ember-oak-blocks</file>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="ps"/>
+	<arg name="colors"/>
+
+	<config name="minimum_wp_version" value="6.9"/>
+
+	<!--
+		Our prefix, eo_, is shorter than the standard allows, so this check is off.
+		A plugin submitted to WordPress.org needs a longer prefix.
+	-->
+	<rule ref="WordPress">
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="ember-oak"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
