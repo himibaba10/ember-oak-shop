@@ -2,7 +2,7 @@ import { useBlockProps } from '@wordpress/block-editor';
 import { Spinner } from '@wordpress/components';
 import { decodeEntities } from '@wordpress/html-entities';
 import { __ } from '@wordpress/i18n';
-import useCategories from '../hooks/use-categories';
+import useCategories from '../../hooks/use-categories';
 
 export default function Edit() {
 	const blockProps = useBlockProps();

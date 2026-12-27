@@ -1,6 +1,6 @@
 import { useBlockProps } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
-import useProductMeta from '../hooks/use-product-meta';
+import useProductMeta from '../../hooks/use-product-meta';
 
 interface EditProps {
 	context: { postId?: number };

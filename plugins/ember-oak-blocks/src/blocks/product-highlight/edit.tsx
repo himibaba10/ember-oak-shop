@@ -1,5 +1,5 @@
 import type { BlockEditProps } from '@wordpress/blocks';
-import type { MediaItem, ProductHighlightAttributes } from '../types';
+import type { MediaItem, ProductHighlightAttributes } from '../../types';
 import {
 	BlockControls,
 	InspectorControls,
@@ -11,11 +11,11 @@ import {
 import { PanelBody } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import ProductPicker from './product-picker';
-import getImageAttributes from '../utils/get-image-attributes';
-import getNoteTexts from '../utils/get-note-texts';
-import getPlainText from '../utils/get-plain-text';
-import formatPrice from '../utils/format-price';
-import useProducts from '../hooks/use-products';
+import getImageAttributes from '../../utils/get-image-attributes';
+import getNoteTexts from '../../utils/get-note-texts';
+import getPlainText from '../../utils/get-plain-text';
+import formatPrice from '../../utils/format-price';
+import useProducts from '../../hooks/use-products';
 import { decodeEntities } from '@wordpress/html-entities';
 
 const NOTE_COUNT = 3;

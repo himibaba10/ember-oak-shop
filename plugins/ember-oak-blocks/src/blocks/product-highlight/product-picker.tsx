@@ -1,6 +1,6 @@
 import { ComboboxControl, Notice, Spinner } from '@wordpress/components';
-import formatPrice from '../utils/format-price';
-import type { StoreProduct } from '../types';
+import formatPrice from '../../utils/format-price';
+import type { StoreProduct } from '../../types';
 import { decodeEntities } from '@wordpress/html-entities';
 import { __, sprintf } from '@wordpress/i18n';
 

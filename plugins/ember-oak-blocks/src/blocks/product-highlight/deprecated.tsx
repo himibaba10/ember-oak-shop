@@ -4,7 +4,7 @@ import type {
 	LegacyAttributes,
 	ProductHighlightAttributes,
 	RichTextValue,
-} from '../types';
+} from '../../types';
 
 const text = ( value?: RichTextValue ) => value?.toString() ?? '';
 

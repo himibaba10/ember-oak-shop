@@ -1,6 +1,6 @@
 import { useBlockProps } from '@wordpress/block-editor';
-import useProduct from '../hooks/use-product';
-import getBadge from '../utils/get-badge';
+import useProduct from '../../hooks/use-product';
+import getBadge from '../../utils/get-badge';
 
 interface EditProps {
 	context: { postId?: number };

@@ -1,7 +1,7 @@
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, TextControl } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
-import useProductMeta from '../hooks/use-product-meta';
+import useProductMeta from '../../hooks/use-product-meta';
 
 interface EditProps {
 	attributes: { wax: string; wick: string };

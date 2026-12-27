@@ -1,5 +1,5 @@
 import type { BlockVariation } from '@wordpress/blocks';
-import type { ProductHighlightAttributes } from '../types';
+import type { ProductHighlightAttributes } from '../../types';
 import { __ } from '@wordpress/i18n';
 
 /**

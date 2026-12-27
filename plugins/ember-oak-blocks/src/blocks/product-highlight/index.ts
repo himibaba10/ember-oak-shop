@@ -1,6 +1,6 @@
 import type { BlockConfiguration } from '@wordpress/blocks';
 import { registerBlockType } from '@wordpress/blocks';
-import type { ProductHighlightAttributes } from '../types';
+import type { ProductHighlightAttributes } from '../../types';
 import metadata from './block.json';
 import deprecated from './deprecated';
 import Edit from './edit';
