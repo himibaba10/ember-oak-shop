@@ -14,11 +14,11 @@
 
 <!-- wp:ember-oak/product-badge /-->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|20","bottom":"var:preset|spacing|50","left":"var:preset|spacing|20"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|20","bottom":"var:preset|spacing|50","left":"var:preset|spacing|20"},"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--20)"><!-- wp:post-title {"isLink":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|ink"}}},"typography":{"lineHeight":"1.3"},"spacing":{"margin":{"top":"0","bottom":"0"}}},"fontSize":"heading-small","__woocommerceNamespace":"woocommerce/product-title"} /-->
 
 <!-- wp:ember-oak/scent-notes {"className":"is-style-line"} /-->
 
-<!-- wp:woocommerce/product-price {"fontFamily":"display","fontSize":"price","style":{"typography":{"fontWeight":"600","fontStyle":"normal"},"spacing":{"margin":{"top":"0","bottom":"0"}}}} /--></div>
+<!-- wp:woocommerce/product-price {"fontFamily":"display","fontSize":"price","style":{"typography":{"fontWeight":"600","fontStyle":"normal"},"spacing":{"margin":{"top":"var:preset|spacing|30","bottom":"0"}}}} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

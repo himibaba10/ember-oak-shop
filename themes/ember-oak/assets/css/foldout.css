@@ -6,7 +6,7 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: var(--wp--preset--spacing--40) 0;
+	min-height: 56px;
 	font-weight: 700;
 	list-style: none;
 }
@@ -19,7 +19,8 @@
 /* The empty text after the slash stops screen readers reading the sign out. */
 .wp-block-details.eo-foldout summary::after {
 	content: "+" / "";
-	font-size: var(--wp--preset--font-size--large);
+	font-size: var(--wp--preset--font-size--price);
+	color: var(--wp--preset--color--ember-text);
 }
 
 .wp-block-details.eo-foldout[open] summary::after {

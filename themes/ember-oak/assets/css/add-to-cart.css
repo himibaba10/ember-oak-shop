@@ -3,13 +3,19 @@
  * have no settings for these shapes. Everything is scoped to the form, so chips
  * used elsewhere (product filters) keep their own look.
  */
-.wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips__items {
+/* WooCommerce's inner lists are "display: contents", so the gap goes here. */
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips {
 	gap: var(--wp--preset--spacing--30);
+}
+
+/* The attribute name, such as "Size". */
+.wp-block-woocommerce-add-to-cart-with-options .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute-name {
+	font-weight: 700;
 }
 
 .wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips__item {
 	min-width: 96px;
-	min-height: 52px;
+	min-height: 64px;
 	justify-content: center;
 	background: var(--wp--preset--color--surface-raised);
 	border: 2px solid var(--wp--preset--color--line-strong);
