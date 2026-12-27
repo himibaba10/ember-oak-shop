@@ -57,3 +57,38 @@ function eo_get_gift_sets_url() {
 
 	return is_wp_error( $url ) ? eo_get_shop_url() : $url;
 }
+
+/**
+ * Load the first row of product photos right away: it is on screen already.
+ *
+ * @param string $html The Product Image block's HTML.
+ * @return string
+ */
+function eo_eager_first_row( $html ) {
+	static $count = 0;
+
+	if ( ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_category() ) ) {
+		return $html;
+	}
+
+	++$count;
+
+	// Four cards make the first row on desktop. The rest stay lazy.
+	if ( $count > 4 ) {
+		return $html;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $html );
+
+	if ( $tags->next_tag( 'img' ) ) {
+		$tags->set_attribute( 'loading', 'eager' );
+
+		// The first photo is likely the largest thing on screen.
+		if ( 1 === $count ) {
+			$tags->set_attribute( 'fetchpriority', 'high' );
+		}
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_woocommerce/product-image', 'eo_eager_first_row' );
