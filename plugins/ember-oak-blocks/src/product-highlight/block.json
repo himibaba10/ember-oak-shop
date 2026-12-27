@@ -10,7 +10,8 @@
 	"example": {},
 	"supports": {
 		"html": false,
-		"align": [ "wide", "full" ]
+		"align": [ "wide", "full" ],
+		"interactivity": true
 	},
 	"textdomain": "ember-oak",
 	"editorScript": "file:./index.js",
@@ -56,5 +57,6 @@
 			"default": "wide"
 		}
 	},
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.js"
 }

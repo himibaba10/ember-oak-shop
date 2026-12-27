@@ -97,6 +97,14 @@
 		padding: var(--wp--preset--spacing--50);
 	}
 
+	// Feedback after adding to the cart; takes no room while empty.
+	.eo-highlight__status {
+		flex-basis: 100%;
+		margin: 0;
+		color: var(--wp--preset--color--ink-muted);
+		font-size: var(--wp--preset--font-size--small);
+	}
+
 	// Not a button: it can't be clicked, so it doesn't look like one.
 	.eo-highlight__button--sold-out {
 		padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);

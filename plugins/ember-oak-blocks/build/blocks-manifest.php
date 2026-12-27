@@ -18,7 +18,8 @@ return array(
 			'align' => array(
 				'wide',
 				'full'
-			)
+			),
+			'interactivity' => true
 		),
 		'textdomain' => 'ember-oak',
 		'editorScript' => 'file:./index.js',
@@ -66,6 +67,7 @@ return array(
 				'default' => 'wide'
 			)
 		),
-		'render' => 'file:./render.php'
+		'render' => 'file:./render.php',
+		'viewScriptModule' => 'file:./view.js'
 	)
 );
