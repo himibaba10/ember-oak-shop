@@ -3,7 +3,7 @@
 	"version": 3,
 	"title": "Eyebrow",
 	"slug": "eyebrow",
-	"blockTypes": ["core/paragraph"],
+	"blockTypes": ["core/paragraph", "core/post-terms"],
 	"styles": {
 		"color": {
 			"text": "var(--wp--preset--color--ember-text)"

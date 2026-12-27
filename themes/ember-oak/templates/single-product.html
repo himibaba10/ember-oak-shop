@@ -1,0 +1,47 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70)">
+	<!-- wp:woocommerce/breadcrumbs {"align":"wide","fontSize":"small","textColor":"ink-muted"} /-->
+
+	<!-- wp:woocommerce/store-notices {"align":"wide"} /-->
+
+	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|70"}}}} -->
+	<div class="wp-block-columns alignwide">
+		<!-- wp:column {"width":"50%"} -->
+		<div class="wp-block-column" style="flex-basis:50%">
+			<!-- wp:woocommerce/product-gallery -->
+			<div class="wp-block-woocommerce-product-gallery wc-block-product-gallery">
+				<!-- wp:woocommerce/product-gallery-thumbnails {"aspectRatio":"4/5"} /-->
+
+				<!-- wp:woocommerce/product-gallery-large-image -->
+				<div class="wp-block-woocommerce-product-gallery-large-image wc-block-product-gallery-large-image__inner-blocks">
+					<!-- wp:woocommerce/product-image {"showProductLink":false,"showSaleBadge":false,"aspectRatio":"4/5"} /-->
+
+					<!-- wp:woocommerce/product-gallery-large-image-next-previous -->
+					<div class="wp-block-woocommerce-product-gallery-large-image-next-previous"></div>
+					<!-- /wp:woocommerce/product-gallery-large-image-next-previous -->
+				</div>
+				<!-- /wp:woocommerce/product-gallery-large-image -->
+			</div>
+			<!-- /wp:woocommerce/product-gallery -->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"50%","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
+		<div class="wp-block-column" style="flex-basis:50%">
+			<!-- wp:post-terms {"term":"product_cat","className":"is-style-eyebrow"} /-->
+
+			<!-- wp:post-title {"level":1,"fontSize":"display","__woocommerceNamespace":"woocommerce/product-title"} /-->
+
+			<!-- wp:woocommerce/product-price {"isDescendentOfSingleProductTemplate":true,"fontFamily":"display","fontSize":"price","style":{"typography":{"fontWeight":"600","fontStyle":"normal"}}} /-->
+
+			<!-- wp:post-excerpt {"excerptLength":100,"textColor":"ink-muted","fontSize":"large","__woocommerceNamespace":"woocommerce/product-query/product-summary"} /-->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

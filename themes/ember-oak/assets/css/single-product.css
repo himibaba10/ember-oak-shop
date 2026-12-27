@@ -1,0 +1,11 @@
+/* The arch shape on the product photo. The gallery has no setting for it. */
+.wp-block-woocommerce-product-gallery-large-image .wc-block-components-product-image,
+.wp-block-woocommerce-product-gallery-large-image img {
+	border-radius: var(--wp--preset--border-radius--arch) var(--wp--preset--border-radius--arch) 0 0;
+}
+
+/* Editor only: the preview draws a column of placeholder thumbnails that
+   squeezes the photo. Each product has one photo, so hide it, as the site does. */
+.editor-styles-wrapper .block-editor-block-list__block.wc-block-product-gallery-thumbnails {
+	display: none;
+}
