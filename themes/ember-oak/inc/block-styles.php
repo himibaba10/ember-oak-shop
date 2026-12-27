@@ -55,5 +55,13 @@ function eo_enqueue_block_styles() {
 			'path'   => get_theme_file_path( 'assets/css/footer.css' ),
 		)
 	);
+	wp_enqueue_block_style(
+		'woocommerce/add-to-cart-form',
+		array(
+			'handle' => 'eo-product-form',
+			'src'    => get_theme_file_uri( 'assets/css/product-form.css' ),
+			'path'   => get_theme_file_path( 'assets/css/product-form.css' ),
+		)
+	);
 }
 add_action( 'init', 'eo_enqueue_block_styles' );

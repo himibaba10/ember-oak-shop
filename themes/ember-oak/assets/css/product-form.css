@@ -1,0 +1,18 @@
+/*
+ * The size dropdown of variable products. It is a plain browser select, which
+ * theme.json cannot style. The long selector is needed to win over WooCommerce's,
+ * and the native arrow replaces its black one, which is invisible on dark.
+ */
+.woocommerce div.product form.variations_form.cart .variations select {
+	appearance: auto;
+	color-scheme: dark;
+	color: var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--surface-raised);
+	border: 1px solid var(--wp--preset--color--line-strong);
+	padding-right: var(--wp--preset--spacing--20);
+}
+
+.woocommerce div.product form.variations_form.cart .variations select:focus-visible {
+	outline: 2px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
