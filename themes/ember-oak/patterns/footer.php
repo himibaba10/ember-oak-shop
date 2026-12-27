@@ -32,10 +32,10 @@
 			<!-- wp:list {"className":"eo-footer__links"} -->
 			<ul class="wp-block-list eo-footer__links">
 				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'All candles', 'ember-oak' ); ?></a></li>
+				<li><a href="<?php echo esc_url( eo_get_shop_url() ); ?>"><?php esc_html_e( 'All candles', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Gift sets', 'ember-oak' ); ?></a></li>
+				<li><a href="<?php echo esc_url( eo_get_gift_sets_url() ); ?>"><?php esc_html_e( 'Gift sets', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
 				<li><a href="#"><?php esc_html_e( 'Refills', 'ember-oak' ); ?></a></li>

@@ -16,8 +16,8 @@
 		<!-- wp:site-title {"level":0} /-->
 
 		<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"surface","overlayTextColor":"ink","metadata":{"ignoredHookedBlocks":["woocommerce/customer-account"]}} -->
-			<!-- wp:navigation-link {"label":<?php echo wp_json_encode( __( 'Candles', 'ember-oak' ) ); ?>,"url":"#","kind":"custom"} /-->
-			<!-- wp:navigation-link {"label":<?php echo wp_json_encode( __( 'Gift sets', 'ember-oak' ) ); ?>,"url":"#","kind":"custom"} /-->
+			<!-- wp:navigation-link {"label":<?php echo wp_json_encode( __( 'Candles', 'ember-oak' ) ); ?>,"url":<?php echo wp_json_encode( esc_url_raw( eo_get_shop_url() ) ); ?>,"kind":"custom"} /-->
+			<!-- wp:navigation-link {"label":<?php echo wp_json_encode( __( 'Gift sets', 'ember-oak' ) ); ?>,"url":<?php echo wp_json_encode( esc_url_raw( eo_get_gift_sets_url() ) ); ?>,"kind":"custom"} /-->
 			<!-- wp:navigation-link {"label":<?php echo wp_json_encode( __( 'Our story', 'ember-oak' ) ); ?>,"url":"#","kind":"custom"} /-->
 			<!-- wp:navigation-link {"label":<?php echo wp_json_encode( __( 'Journal', 'ember-oak' ) ); ?>,"url":"#","kind":"custom"} /-->
 		<!-- /wp:navigation -->
