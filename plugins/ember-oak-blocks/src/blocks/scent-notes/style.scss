@@ -12,4 +12,22 @@
 		border-radius: var(--wp--preset--border-radius--sm);
 		font-size: var(--wp--preset--font-size--small);
 	}
+
+	// The quieter look, used on the shop cards.
+	&.is-style-line {
+		display: block;
+		color: var(--wp--preset--color--ink-muted);
+		font-size: var(--wp--preset--font-size--small);
+
+		li {
+			display: inline;
+			padding: 0;
+			background: none;
+			border: 0;
+		}
+
+		li:not(:last-child)::after {
+			content: ", ";
+		}
+	}
 }

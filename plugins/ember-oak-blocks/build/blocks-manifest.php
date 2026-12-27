@@ -151,7 +151,18 @@ return array(
 		'title' => 'Scent Notes',
 		'category' => 'widgets',
 		'icon' => 'tag',
-		'description' => 'The product\'s scent notes, each in a small box.',
+		'description' => 'The product\'s scent notes, as boxes or one line.',
+		'styles' => array(
+			array(
+				'name' => 'boxes',
+				'label' => 'Boxes',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'line',
+				'label' => 'One line'
+			)
+		),
 		'supports' => array(
 			'html' => false
 		),

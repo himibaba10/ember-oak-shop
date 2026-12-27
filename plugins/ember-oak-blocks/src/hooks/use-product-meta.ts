@@ -1,6 +1,6 @@
-import apiFetch from '@wordpress/api-fetch';
 import { useEffect, useState } from '@wordpress/element';
 import type { ProductMeta } from '../types';
+import loadProductMeta from '../utils/load-product-meta';
 
 /**
  * The extra fields of one product. Null while loading, and in the template
@@ -18,11 +18,7 @@ export default function useProductMeta( postId?: number ) {
 			return;
 		}
 
-		apiFetch< { meta: ProductMeta } >( {
-			path: `/wp/v2/product/${ postId }?context=edit&_fields=meta`,
-		} )
-			.then( ( product ) => setMeta( product.meta ) )
-			.catch( () => setMeta( null ) );
+		loadProductMeta( postId ).then( setMeta );
 	}, [ postId ] );
 
 	return meta;
