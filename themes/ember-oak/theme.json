@@ -245,6 +245,15 @@
 					}
 				},
 				{
+					"slug": "step",
+					"name": "Step number",
+					"size": "64px",
+					"fluid": {
+						"min": "48px",
+						"max": "64px"
+					}
+				},
+				{
 					"slug": "hero",
 					"name": "Hero",
 					"size": "128px",
