@@ -9,3 +9,12 @@
 .editor-styles-wrapper .block-editor-block-list__block.wc-block-product-gallery-thumbnails {
 	display: none;
 }
+
+/* Below 782px WordPress stacks the columns, and a full-width photo would push
+   the name and button far down a tablet screen. */
+@media (max-width: 781px) {
+	.wp-block-woocommerce-product-gallery {
+		max-width: 420px;
+		margin-inline: auto;
+	}
+}
