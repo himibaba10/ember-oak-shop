@@ -111,3 +111,67 @@ function eo_add_to_basket_text() {
 	return __( 'Add to basket', 'ember-oak' );
 }
 add_filter( 'woocommerce_product_single_add_to_cart_text', 'eo_add_to_basket_text' );
+
+/**
+ * Add each option's price to its chip on the product page. CSS shows it under
+ * the name, so WooCommerce's own chips keep doing the choosing.
+ *
+ * @param string $html The chips block's HTML.
+ * @return string
+ */
+function eo_add_chip_prices( $html ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return $html;
+	}
+
+	$prices = eo_get_option_prices( wc_get_product( get_queried_object_id() ) );
+	$tags   = new WP_HTML_Tag_Processor( $html );
+
+	while ( $tags->next_tag( 'button' ) ) {
+		$value = $tags->get_attribute( 'value' );
+
+		if ( ! isset( $prices[ $value ] ) ) {
+			continue;
+		}
+
+		$tags->set_attribute( 'data-eo-price', $prices[ $value ] );
+		// Screen readers get the price too.
+		$tags->set_attribute( 'aria-label', $tags->get_attribute( 'aria-label' ) . ', ' . $prices[ $value ] );
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_woocommerce/product-filter-chips', 'eo_add_chip_prices' );
+
+/**
+ * The price of each option of a variable product, such as Small and Large.
+ *
+ * Returns nothing when there is more than one choice to make (size and scent,
+ * say), because one price per option would then be misleading.
+ *
+ * @param WC_Product|false|null $product The product.
+ * @return array<string, string> Option value => price as plain text.
+ */
+function eo_get_option_prices( $product ) {
+	if ( ! $product instanceof WC_Product_Variable || 1 !== count( $product->get_variation_attributes() ) ) {
+		return array();
+	}
+
+	$prices = array();
+
+	foreach ( $product->get_children() as $variation_id ) {
+		$variation = wc_get_product( $variation_id );
+
+		if ( ! $variation instanceof WC_Product_Variation || ! $variation->variation_is_visible() || '' === $variation->get_price() ) {
+			continue;
+		}
+
+		$value = current( $variation->get_attributes() );
+		$price = wc_price( wc_get_price_to_display( $variation ) );
+
+		// wc_price() returns HTML. An attribute needs plain text.
+		$prices[ $value ] = html_entity_decode( wp_strip_all_tags( $price ), ENT_QUOTES, 'UTF-8' );
+	}
+
+	return $prices;
+}
