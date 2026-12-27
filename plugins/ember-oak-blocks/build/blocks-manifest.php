@@ -54,7 +54,10 @@ return array(
 		'icon' => 'info',
 		'description' => 'Burn time, wax and wick in one row.',
 		'supports' => array(
-			'html' => false
+			'html' => false,
+			'spacing' => array(
+				'margin' => true
+			)
 		),
 		'attributes' => array(
 			'wax' => array(
@@ -164,7 +167,10 @@ return array(
 			)
 		),
 		'supports' => array(
-			'html' => false
+			'html' => false,
+			'spacing' => array(
+				'margin' => true
+			)
 		),
 		'usesContext' => array(
 			'postId'

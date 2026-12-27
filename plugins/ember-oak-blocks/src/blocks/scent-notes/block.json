@@ -12,7 +12,8 @@
 		{ "name": "line", "label": "One line" }
 	],
 	"supports": {
-		"html": false
+		"html": false,
+		"spacing": { "margin": true }
 	},
 	"usesContext": [ "postId" ],
 	"textdomain": "ember-oak",

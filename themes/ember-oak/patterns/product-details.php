@@ -9,8 +9,8 @@
  */
 
 ?>
-<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:details {"className":"eo-foldout"} -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"0","margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--60)"><!-- wp:details {"className":"eo-foldout"} -->
 <details class="wp-block-details eo-foldout"><summary><?php esc_html_e( 'Candle care', 'ember-oak' ); ?></summary><!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
 <li><?php esc_html_e( 'On the first burn, let the wax melt right to the edge.', 'ember-oak' ); ?></li>

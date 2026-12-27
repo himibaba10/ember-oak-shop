@@ -8,7 +8,8 @@
 	"icon": "info",
 	"description": "Burn time, wax and wick in one row.",
 	"supports": {
-		"html": false
+		"html": false,
+		"spacing": { "margin": true }
 	},
 	"attributes": {
 		"wax": { "type": "string", "default": "Soy" },
