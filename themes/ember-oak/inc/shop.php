@@ -113,8 +113,8 @@ function eo_add_to_basket_text() {
 add_filter( 'woocommerce_product_single_add_to_cart_text', 'eo_add_to_basket_text' );
 
 /**
- * Add each option's price to its chip on the product page. CSS shows it under
- * the name, so WooCommerce's own chips keep doing the choosing.
+ * Add each option's price to its chip on the product page, or "Sold out". CSS
+ * shows it under the name, so WooCommerce's own chips keep doing the choosing.
  *
  * @param string $html The chips block's HTML.
  * @return string
@@ -135,8 +135,17 @@ function eo_add_chip_prices( $html ) {
 		}
 
 		$tags->set_attribute( 'data-eo-price', $prices[ $value ] );
-		// Screen readers get the price too.
-		$tags->set_attribute( 'aria-label', $tags->get_attribute( 'aria-label' ) . ', ' . $prices[ $value ] );
+		// Can't be chosen: CSS stops the mouse and tabindex stops the Tab key. Not
+		// "disabled", because WooCommerce's script removes that again.
+		if ( __( 'Sold out', 'ember-oak' ) === $prices[ $value ] ) {
+			$tags->add_class( 'eo-sold-out' );
+			$tags->set_attribute( 'aria-disabled', 'true' );
+			$tags->set_attribute( 'tabindex', '-1' );
+		}
+
+		// Screen readers get the same text. Not aria-label: WooCommerce's script
+		// sets that back to the name alone once the page has loaded.
+		$tags->set_attribute( 'aria-description', $prices[ $value ] );
 	}
 
 	return $tags->get_updated_html();
@@ -144,13 +153,14 @@ function eo_add_chip_prices( $html ) {
 add_filter( 'render_block_woocommerce/product-filter-chips', 'eo_add_chip_prices' );
 
 /**
- * The price of each option of a variable product, such as Small and Large.
+ * The text under each option of a variable product, such as Small and Large:
+ * its price, or "Sold out".
  *
  * Returns nothing when there is more than one choice to make (size and scent,
  * say), because one price per option would then be misleading.
  *
  * @param WC_Product|false|null $product The product.
- * @return array<string, string> Option value => price as plain text.
+ * @return array<string, string> Option value => plain text.
  */
 function eo_get_option_prices( $product ) {
 	if ( ! $product instanceof WC_Product_Variable || 1 !== count( $product->get_variation_attributes() ) ) {
@@ -167,6 +177,12 @@ function eo_get_option_prices( $product ) {
 		}
 
 		$value = current( $variation->get_attributes() );
+
+		if ( ! $variation->is_in_stock() ) {
+			$prices[ $value ] = __( 'Sold out', 'ember-oak' );
+			continue;
+		}
+
 		$price = wc_price( wc_get_price_to_display( $variation ) );
 
 		// wc_price() returns HTML. An attribute needs plain text.
