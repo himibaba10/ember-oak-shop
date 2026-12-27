@@ -1,6 +1,29 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'category-filter' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'ember-oak/category-filter',
+		'version' => '0.1.0',
+		'title' => 'Category Filter',
+		'category' => 'widgets',
+		'icon' => 'filter',
+		'description' => 'Links to each product category, with the number of products in it.',
+		'example' => array(
+			
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'wide'
+			)
+		),
+		'textdomain' => 'ember-oak',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'product-highlight' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

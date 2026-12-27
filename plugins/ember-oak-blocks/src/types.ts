@@ -71,3 +71,10 @@ export interface MediaItem extends MediaSize {
 	alt?: string;
 	sizes?: { large?: MediaSize; full?: MediaSize };
 }
+
+/** A product category, as the Store API returns it. */
+export interface StoreCategory {
+	id: number;
+	name: string;
+	count: number;
+}

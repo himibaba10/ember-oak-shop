@@ -1,0 +1,45 @@
+.wp-block-ember-oak-category-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--30);
+
+	.eo-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--20);
+		min-height: 44px;
+		box-sizing: border-box;
+		padding: 0 var(--wp--preset--spacing--50);
+		border: 2px solid var(--wp--preset--color--line-strong);
+		border-radius: var(--wp--preset--border-radius--md);
+		color: var(--wp--preset--color--ink);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	// Not the current one: its light text needs its light background.
+	a.eo-chip:not(.eo-chip--current):hover {
+		background: var(--wp--preset--color--surface-raised);
+	}
+
+	a.eo-chip:focus-visible {
+		outline: 2px solid var(--wp--preset--color--focus);
+		outline-offset: 2px;
+	}
+
+	.eo-chip__count {
+		color: var(--wp--preset--color--ink-muted);
+		font-size: var(--wp--preset--font-size--small);
+		font-weight: 400;
+	}
+
+	.eo-chip.eo-chip--current {
+		border-color: var(--wp--preset--color--brand);
+		background: var(--wp--preset--color--brand);
+		color: var(--wp--preset--color--on-brand);
+
+		.eo-chip__count {
+			color: inherit;
+		}
+	}
+}
