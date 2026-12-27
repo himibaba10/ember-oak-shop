@@ -62,13 +62,23 @@ function eo_get_gift_sets_url() {
  * Tell the browser how wide each card photo appears, and load the first row
  * right away because it is on screen already.
  *
- * @param string $html The Product Image block's HTML.
+ * @param string   $html     The Product Image block's HTML.
+ * @param array    $block    The parsed block.
+ * @param WP_Block $instance The block being rendered.
  * @return string
  */
-function eo_card_image_loading( $html ) {
+function eo_card_image_loading( $html, $block, $instance ) {
 	static $count = 0;
 
-	if ( ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_category() ) ) {
+	if ( ! function_exists( 'is_shop' ) ) {
+		return $html;
+	}
+
+	$in_shop = is_shop() || is_product_category();
+	// The product gallery uses this block too. A related card shows another product.
+	$is_related = is_product() && get_queried_object_id() !== (int) ( $instance->context['postId'] ?? 0 );
+
+	if ( ! $in_shop && ! $is_related ) {
 		return $html;
 	}
 
@@ -83,8 +93,9 @@ function eo_card_image_loading( $html ) {
 	// Match the columns in assets/css/product-card.css.
 	$sizes = '(max-width: 560px) 85vw, (max-width: 960px) 45vw, 260px';
 
-	// Four cards make the first row on desktop. The rest stay lazy.
-	if ( $count <= 4 ) {
+	// Four cards make the first row of the shop. All others stay lazy, related
+	// products included, because they start below the fold.
+	if ( $in_shop && $count <= 4 ) {
 		$tags->set_attribute( 'loading', 'eager' );
 
 		// The first photo is likely the largest thing on screen.
@@ -93,6 +104,7 @@ function eo_card_image_loading( $html ) {
 		}
 	} else {
 		// "auto" only works on lazy photos.
+		$tags->set_attribute( 'loading', 'lazy' );
 		$sizes = 'auto, ' . $sizes;
 	}
 
@@ -100,7 +112,7 @@ function eo_card_image_loading( $html ) {
 
 	return $tags->get_updated_html();
 }
-add_filter( 'render_block_woocommerce/product-image', 'eo_card_image_loading' );
+add_filter( 'render_block_woocommerce/product-image', 'eo_card_image_loading', 10, 3 );
 
 /**
  * Say "basket" on the product page's button, as the design does.
