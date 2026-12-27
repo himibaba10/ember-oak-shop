@@ -1,6 +1,6 @@
 import type { StoreProduct } from '../types';
-import apiFetch from '@wordpress/api-fetch';
 import { useEffect, useState } from '@wordpress/element';
+import loadProduct from '../utils/load-product';
 
 export default function useProduct( productId?: number ) {
 	const [ product, setProduct ] = useState< StoreProduct | null >( null );
@@ -11,12 +11,10 @@ export default function useProduct( productId?: number ) {
 		setProduct( null );
 
 		if ( productId ) {
-			apiFetch< StoreProduct >( {
-				path: `/wc/store/v1/products/${ productId }`,
-			} )
-				.then( ( result ) => isMounted && setProduct( result ) )
-				// Not a product, or not published: show no badge.
-				.catch( () => {} );
+			// Null means not a product, or not published: show no badge.
+			loadProduct( productId ).then(
+				( result ) => isMounted && setProduct( result )
+			);
 		}
 
 		return () => {
