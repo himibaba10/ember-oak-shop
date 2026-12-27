@@ -1,0 +1,54 @@
+/* Only what block settings cannot do. ":not(...)" leaves the editor's blocks clickable. */
+.eo-product-card:not(.block-editor-block-list__block) {
+	position: relative;
+	height: 100%;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Stretch the name's link over the whole card. */
+.eo-product-card:not(.block-editor-block-list__block) .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+/* !important: the resting shadow is an inline style from the block setting. */
+.eo-product-card:not(.block-editor-block-list__block):hover {
+	transform: translateY(-2px);
+	box-shadow: var(--wp--preset--shadow--lift) !important;
+}
+
+.eo-product-card:has(a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+.eo-product-card .wp-block-post-title a:focus-visible {
+	outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.eo-product-card:not(.block-editor-block-list__block) {
+		transition: none;
+		transform: none;
+	}
+}
+
+/* WooCommerce fixes the gap and column sizes, with no setting for either. */
+.wc-block-product-template.wp-block-woocommerce-product-template:has(.eo-product-card) {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--60);
+}
+
+@media (max-width: 960px) {
+	.wc-block-product-template.wp-block-woocommerce-product-template:has(.eo-product-card) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.wc-block-product-template.wp-block-woocommerce-product-template:has(.eo-product-card) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

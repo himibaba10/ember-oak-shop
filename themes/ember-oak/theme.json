@@ -2,6 +2,21 @@
 	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
 	"version": 3,
 	"settings": {
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{
+					"slug": "card",
+					"name": "Card",
+					"shadow": "0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35)"
+				},
+				{
+					"slug": "lift",
+					"name": "Card lifted",
+					"shadow": "0 2px 4px rgba(0, 0, 0, 0.55), 0 12px 28px rgba(0, 0, 0, 0.45)"
+				}
+			]
+		},
 		"appearanceTools": true,
 		"useRootPaddingAwareAlignments": true,
 		"color": {

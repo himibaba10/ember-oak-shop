@@ -79,5 +79,13 @@ function eo_enqueue_block_styles() {
 			'path'   => get_theme_file_path( 'assets/css/pagination.css' ),
 		)
 	);
+	wp_enqueue_block_style(
+		'woocommerce/product-template',
+		array(
+			'handle' => 'eo-product-card',
+			'src'    => get_theme_file_uri( 'assets/css/product-card.css' ),
+			'path'   => get_theme_file_path( 'assets/css/product-card.css' ),
+		)
+	);
 }
 add_action( 'init', 'eo_enqueue_block_styles' );
