@@ -1,0 +1,59 @@
+<?php
+/**
+ * Per-block stylesheets.
+ *
+ * @package ember-oak
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Load stylesheets only on pages that render the block they style.
+ */
+function eo_enqueue_block_styles() {
+	wp_enqueue_block_style(
+		'core/navigation',
+		array(
+			'handle' => 'eo-header',
+			'src'    => get_theme_file_uri( 'assets/css/header.css' ),
+			'path'   => get_theme_file_path( 'assets/css/header.css' ),
+		)
+	);
+
+	wp_enqueue_block_style(
+		'core/button',
+		array(
+			'handle' => 'eo-button',
+			'src'    => get_theme_file_uri( 'assets/css/button.css' ),
+			'path'   => get_theme_file_path( 'assets/css/button.css' ),
+		)
+	);
+
+	wp_enqueue_block_style(
+		'core/image',
+		array(
+			'handle' => 'eo-hero',
+			'src'    => get_theme_file_uri( 'assets/css/hero.css' ),
+			'path'   => get_theme_file_path( 'assets/css/hero.css' ),
+		)
+	);
+
+	wp_enqueue_block_style(
+		'core/group',
+		array(
+			'handle' => 'eo-scents',
+			'src'    => get_theme_file_uri( 'assets/css/scents.css' ),
+			'path'   => get_theme_file_path( 'assets/css/scents.css' ),
+		)
+	);
+
+	wp_enqueue_block_style(
+		'core/list',
+		array(
+			'handle' => 'eo-footer',
+			'src'    => get_theme_file_uri( 'assets/css/footer.css' ),
+			'path'   => get_theme_file_path( 'assets/css/footer.css' ),
+		)
+	);
+}
+add_action( 'init', 'eo_enqueue_block_styles' );
