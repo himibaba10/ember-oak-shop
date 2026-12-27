@@ -21,3 +21,9 @@ Photos are stand-ins from [Pexels](https://www.pexels.com/license/) and the desi
 | candle-10.avif | 6755869 |
 | candle-11.avif | 6311860 |
 | candle-12.avif | 5782656 |
+
+## Scent notes and burn times
+
+After the products exist, import `product-details.csv` and then `gift-set-notes.csv`, each with
+"Update existing products" ticked. Products are matched by SKU, and nothing else changes. The values are
+made up. Gift sets have their own file so that they get no burn time.
