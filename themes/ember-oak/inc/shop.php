@@ -59,36 +59,45 @@ function eo_get_gift_sets_url() {
 }
 
 /**
- * Load the first row of product photos right away: it is on screen already.
+ * Tell the browser how wide each card photo appears, and load the first row
+ * right away because it is on screen already.
  *
  * @param string $html The Product Image block's HTML.
  * @return string
  */
-function eo_eager_first_row( $html ) {
+function eo_card_image_loading( $html ) {
 	static $count = 0;
 
 	if ( ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_category() ) ) {
 		return $html;
 	}
 
-	++$count;
+	$tags = new WP_HTML_Tag_Processor( $html );
 
-	// Four cards make the first row on desktop. The rest stay lazy.
-	if ( $count > 4 ) {
+	if ( ! $tags->next_tag( 'img' ) ) {
 		return $html;
 	}
 
-	$tags = new WP_HTML_Tag_Processor( $html );
+	++$count;
 
-	if ( $tags->next_tag( 'img' ) ) {
+	// Match the columns in assets/css/product-card.css.
+	$sizes = '(max-width: 560px) 85vw, (max-width: 960px) 45vw, 260px';
+
+	// Four cards make the first row on desktop. The rest stay lazy.
+	if ( $count <= 4 ) {
 		$tags->set_attribute( 'loading', 'eager' );
 
 		// The first photo is likely the largest thing on screen.
 		if ( 1 === $count ) {
 			$tags->set_attribute( 'fetchpriority', 'high' );
 		}
+	} else {
+		// "auto" only works on lazy photos.
+		$sizes = 'auto, ' . $sizes;
 	}
+
+	$tags->set_attribute( 'sizes', $sizes );
 
 	return $tags->get_updated_html();
 }
-add_filter( 'render_block_woocommerce/product-image', 'eo_eager_first_row' );
+add_filter( 'render_block_woocommerce/product-image', 'eo_card_image_loading' );
