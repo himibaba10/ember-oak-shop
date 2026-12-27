@@ -103,5 +103,13 @@ function eo_enqueue_block_styles() {
 			'path'   => get_theme_file_path( 'assets/css/add-to-cart.css' ),
 		)
 	);
+	wp_enqueue_block_style(
+		'core/details',
+		array(
+			'handle' => 'eo-foldout',
+			'src'    => get_theme_file_uri( 'assets/css/foldout.css' ),
+			'path'   => get_theme_file_path( 'assets/css/foldout.css' ),
+		)
+	);
 }
 add_action( 'init', 'eo_enqueue_block_styles' );
