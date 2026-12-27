@@ -1,0 +1,38 @@
+.wp-block-ember-oak-product-badge {
+
+	// Two classes, to beat the margins WordPress sets on group children.
+	&.eo-badge {
+		// Sits over the bottom of the photo and takes no height of its own.
+		position: relative;
+		width: max-content;
+		margin: -40px auto 12px;
+		padding: 0 var(--wp--preset--spacing--30);
+		border-radius: var(--wp--preset--border-radius--sm);
+		font-size: var(--wp--preset--font-size--label);
+		font-weight: 700;
+		line-height: 28px;
+		letter-spacing: 1.2px;
+		text-transform: uppercase;
+	}
+
+	&.eo-badge--sale {
+		background: var(--wp--preset--color--ember);
+		color: var(--wp--preset--color--on-ember);
+	}
+
+	&.eo-badge--new {
+		background: var(--wp--preset--color--sage-soft);
+		color: var(--wp--preset--color--sage);
+	}
+
+	&.eo-badge--low {
+		background: var(--wp--preset--color--warning-soft);
+		color: var(--wp--preset--color--warning);
+	}
+
+	&.eo-badge--out {
+		background: var(--wp--preset--color--surface-sunken);
+		color: var(--wp--preset--color--ink-muted);
+		box-shadow: inset 0 0 0 1px var(--wp--preset--color--line);
+	}
+}

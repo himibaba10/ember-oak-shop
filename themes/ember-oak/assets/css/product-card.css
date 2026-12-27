@@ -5,6 +5,14 @@
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* The old price on a sale card: smaller and quieter than the new one. */
+.eo-product-card del {
+	color: var(--wp--preset--color--ink-muted);
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 400;
+	opacity: 1;
+}
+
 /* Stretch the name's link over the whole card. */
 .eo-product-card:not(.block-editor-block-list__block) .wp-block-post-title a::after {
 	content: "";

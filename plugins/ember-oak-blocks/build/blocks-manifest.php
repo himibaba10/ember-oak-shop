@@ -24,6 +24,26 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'product-badge' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'ember-oak/product-badge',
+		'version' => '0.1.0',
+		'title' => 'Product Badge',
+		'category' => 'widgets',
+		'icon' => 'tag',
+		'description' => 'One badge for a product: sold out, low stock, sale or new.',
+		'supports' => array(
+			'html' => false
+		),
+		'usesContext' => array(
+			'postId'
+		),
+		'textdomain' => 'ember-oak',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'product-highlight' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
