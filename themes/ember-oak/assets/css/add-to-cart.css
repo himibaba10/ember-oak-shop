@@ -41,6 +41,14 @@
 	min-width: 44px;
 }
 
+/* Keyboard focus. WooCommerce removes the box's outline and leaves the buttons
+   faint. The negative offset draws the ring inside the rounded box. */
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-components-quantity-selector input:focus-visible,
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-components-quantity-selector button:focus-visible {
+	outline: 2px solid var(--wp--preset--color--focus);
+	outline-offset: -2px;
+}
+
 /* The button takes the rest of the row. */
 .wp-block-woocommerce-add-to-cart-with-options .wp-block-woocommerce-product-button {
 	flex: 1 1 200px;
