@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "On cream",
+	"slug": "on-cream",
+	"blockTypes": [ "core/button" ],
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--on-brand)",
+			"text": "var(--wp--preset--color--brand)"
+		},
+		"border": {
+			"color": "var(--wp--preset--color--on-brand)"
+		},
+		":hover": {
+			"color": {
+				"background": "var(--wp--preset--color--ember-soft)",
+				"text": "var(--wp--preset--color--brand)"
+			},
+			"border": {
+				"color": "var(--wp--preset--color--ember-soft)"
+			}
+		},
+		":focus-visible": {
+			"outline": {
+				"color": "var(--wp--preset--color--on-brand)",
+				"style": "solid",
+				"width": "2px",
+				"offset": "2px"
+			}
+		}
+	}
+}
