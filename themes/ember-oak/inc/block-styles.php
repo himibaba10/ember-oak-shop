@@ -63,5 +63,21 @@ function eo_enqueue_block_styles() {
 			'path'   => get_theme_file_path( 'assets/css/product-form.css' ),
 		)
 	);
+	wp_enqueue_block_style(
+		'woocommerce/catalog-sorting',
+		array(
+			'handle' => 'eo-shop-toolbar',
+			'src'    => get_theme_file_uri( 'assets/css/shop-toolbar.css' ),
+			'path'   => get_theme_file_path( 'assets/css/shop-toolbar.css' ),
+		)
+	);
+	wp_enqueue_block_style(
+		'core/query-pagination',
+		array(
+			'handle' => 'eo-pagination',
+			'src'    => get_theme_file_uri( 'assets/css/pagination.css' ),
+			'path'   => get_theme_file_path( 'assets/css/pagination.css' ),
+		)
+	);
 }
 add_action( 'init', 'eo_enqueue_block_styles' );

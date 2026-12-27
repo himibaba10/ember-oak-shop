@@ -1,0 +1,22 @@
+/* The sort dropdown has no block settings, so it needs CSS. */
+.wp-block-woocommerce-catalog-sorting select.orderby {
+	min-height: 44px;
+	padding: 0 var(--wp--preset--spacing--30);
+	color-scheme: dark;
+	font: inherit;
+	color: var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--surface-raised);
+	border: 2px solid var(--wp--preset--color--line-strong);
+	border-radius: var(--wp--preset--border-radius--md);
+}
+
+.wp-block-woocommerce-catalog-sorting select.orderby:focus-visible {
+	outline: 2px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+/* Remove WooCommerce's outer margins so the row lines up. */
+.wp-block-woocommerce-catalog-sorting .woocommerce-ordering,
+.wp-block-woocommerce-product-results-count .woocommerce-result-count {
+	margin: 0;
+}
