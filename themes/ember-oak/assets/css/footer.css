@@ -1,0 +1,21 @@
+/* Footer links: a plain list. The List block has no setting to remove bullets. */
+.eo-footer .eo-footer__links {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	line-height: 2;
+}
+
+.eo-footer .eo-footer__links a {
+	color: var(--wp--preset--color--ink-muted);
+	text-decoration: none;
+}
+
+.eo-footer .eo-footer__links a:hover {
+	color: var(--wp--preset--color--ink);
+}
+
+/* The homepage ends on a full-width banner, so the footer sits flush against it. */
+.home footer.wp-block-template-part {
+	margin-block-start: 0;
+}
