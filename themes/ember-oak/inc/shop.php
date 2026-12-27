@@ -101,3 +101,13 @@ function eo_card_image_loading( $html ) {
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_woocommerce/product-image', 'eo_card_image_loading' );
+
+/**
+ * Say "basket" on the product page's button, as the design does.
+ *
+ * @return string
+ */
+function eo_add_to_basket_text() {
+	return __( 'Add to basket', 'ember-oak' );
+}
+add_filter( 'woocommerce_product_single_add_to_cart_text', 'eo_add_to_basket_text' );

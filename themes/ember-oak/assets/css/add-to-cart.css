@@ -1,0 +1,58 @@
+/*
+ * The size chips, quantity and button on the product page. WooCommerce's blocks
+ * have no settings for these shapes. Everything is scoped to the form, so chips
+ * used elsewhere (product filters) keep their own look.
+ */
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips__items {
+	gap: var(--wp--preset--spacing--30);
+}
+
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips__item {
+	min-width: 96px;
+	min-height: 52px;
+	justify-content: center;
+	background: var(--wp--preset--color--surface-raised);
+	border: 2px solid var(--wp--preset--color--line-strong);
+	border-radius: var(--wp--preset--border-radius--md);
+	font-size: var(--wp--preset--font-size--medium);
+	cursor: pointer;
+}
+
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips__item[aria-checked="true"] {
+	background: var(--wp--preset--color--brand);
+	border-color: var(--wp--preset--color--brand);
+	color: var(--wp--preset--color--on-brand);
+}
+
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips__item:focus-visible {
+	outline: 2px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-components-quantity-selector {
+	min-height: 52px;
+	margin: 0;
+	background: var(--wp--preset--color--surface-raised);
+	border: 2px solid var(--wp--preset--color--line-strong);
+	border-radius: var(--wp--preset--border-radius--md);
+}
+
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-components-quantity-selector__button {
+	min-width: 44px;
+}
+
+/* The button takes the rest of the row. */
+.wp-block-woocommerce-add-to-cart-with-options .wp-block-woocommerce-product-button {
+	flex: 1 1 200px;
+}
+
+.wp-block-woocommerce-add-to-cart-with-options .wp-block-woocommerce-product-button .wp-block-button__link {
+	width: 100%;
+	min-height: 52px;
+	margin: 0;
+}
+
+/* WooCommerce puts a second border around the whole quantity block. */
+.wp-block-woocommerce-add-to-cart-with-options .wp-block-woocommerce-add-to-cart-with-options-quantity-selector {
+	border: 0;
+}
