@@ -44,6 +44,36 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'product-facts' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'ember-oak/product-facts',
+		'version' => '0.1.0',
+		'title' => 'Product Facts',
+		'category' => 'widgets',
+		'icon' => 'info',
+		'description' => 'Burn time, wax and wick in one row.',
+		'supports' => array(
+			'html' => false
+		),
+		'attributes' => array(
+			'wax' => array(
+				'type' => 'string',
+				'default' => 'Soy'
+			),
+			'wick' => array(
+				'type' => 'string',
+				'default' => 'Cotton'
+			)
+		),
+		'usesContext' => array(
+			'postId'
+		),
+		'textdomain' => 'ember-oak',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'product-highlight' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -112,5 +142,25 @@ return array(
 		),
 		'render' => 'file:./render.php',
 		'viewScriptModule' => 'file:./view.js'
+	),
+	'scent-notes' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'ember-oak/scent-notes',
+		'version' => '0.1.0',
+		'title' => 'Scent Notes',
+		'category' => 'widgets',
+		'icon' => 'tag',
+		'description' => 'The product\'s scent notes, each in a small box.',
+		'supports' => array(
+			'html' => false
+		),
+		'usesContext' => array(
+			'postId'
+		),
+		'textdomain' => 'ember-oak',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
 	)
 );
