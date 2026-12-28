@@ -64,6 +64,14 @@ function eo_enqueue_block_styles() {
 		)
 	);
 	wp_enqueue_block_style(
+		'woocommerce/checkout',
+		array(
+			'handle' => 'eo-checkout',
+			'src'    => get_theme_file_uri( 'assets/css/checkout.css' ),
+			'path'   => get_theme_file_path( 'assets/css/checkout.css' ),
+		)
+	);
+	wp_enqueue_block_style(
 		'woocommerce/cart',
 		array(
 			'handle' => 'eo-cart',

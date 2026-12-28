@@ -1,0 +1,75 @@
+/*
+ * The checkout page. WooCommerce's Checkout block has no settings for these.
+ */
+
+/* Two thirds for the form, one third for the order. */
+.wc-block-components-sidebar-layout.wc-block-checkout.is-large {
+	gap: var(--wp--preset--spacing--80);
+}
+
+.wc-block-components-sidebar-layout.wc-block-checkout.is-large .wc-block-checkout__main {
+	flex: 2 1 0;
+	width: auto;
+	padding: 0;
+}
+
+.wc-block-components-sidebar-layout.wc-block-checkout.is-large .wc-block-checkout__sidebar {
+	flex: 1 1 0;
+	width: auto;
+	align-self: flex-start;
+	box-sizing: border-box;
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--preset--color--surface-raised);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--lg);
+}
+
+/* WooCommerce draws its own border round the summary; the box has one already. */
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wp-block-woocommerce-checkout-order-summary-block {
+	border: 0;
+}
+
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-checkout-order-summary__title,
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-order-summary,
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-totals-wrapper,
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-totals-item,
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-panel__button,
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-panel__content,
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-totals-shipping {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-panel {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.wc-block-checkout.is-large .wc-block-checkout__sidebar .wc-block-components-checkout-order-summary__title-text {
+	margin-left: 0;
+}
+
+/* The section headings, such as "Contact". */
+.wc-block-checkout .wc-block-components-checkout-step__title,
+.wc-block-checkout .wc-block-components-checkout-order-summary__title-text {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--heading-small);
+	font-weight: 600;
+}
+
+.wc-block-checkout .wc-block-components-totals-footer-item .wc-block-components-totals-item__value {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 28px;
+}
+
+.wc-block-checkout .wc-block-components-checkout-place-order-button {
+	min-height: 52px;
+	border-radius: var(--wp--preset--border-radius--md);
+}
+
+/* Arch photos, like everywhere else. */
+.wc-block-checkout .wc-block-components-order-summary-item__image img {
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: var(--wp--preset--border-radius--arch) var(--wp--preset--border-radius--arch) var(--wp--preset--border-radius--sm) var(--wp--preset--border-radius--sm);
+}
