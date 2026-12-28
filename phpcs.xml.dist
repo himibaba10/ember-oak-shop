@@ -29,4 +29,13 @@
 			</property>
 		</properties>
 	</rule>
+
+	<!-- A capability WooCommerce adds, so the sniff knows it exists. -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_woocommerce"/>
+			</property>
+		</properties>
+	</rule>
 </ruleset>

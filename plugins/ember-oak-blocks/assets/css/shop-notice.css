@@ -1,0 +1,10 @@
+/* Theme colours, with the browser's own as a fallback under other themes. */
+.eo-shop-notice {
+	margin: 0;
+	padding: 8px 16px;
+	text-align: center;
+	font-size: 0.875rem;
+	font-weight: 700;
+	background: var(--wp--preset--color--ember-soft, Canvas);
+	color: var(--wp--preset--color--ink, CanvasText);
+}
