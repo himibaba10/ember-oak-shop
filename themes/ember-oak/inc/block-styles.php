@@ -80,6 +80,14 @@ function eo_enqueue_block_styles() {
 		)
 	);
 	wp_enqueue_block_style(
+		'woocommerce/order-confirmation-status',
+		array(
+			'handle' => 'eo-order-confirmation',
+			'src'    => get_theme_file_uri( 'assets/css/order-confirmation.css' ),
+			'path'   => get_theme_file_path( 'assets/css/order-confirmation.css' ),
+		)
+	);
+	wp_enqueue_block_style(
 		'woocommerce/catalog-sorting',
 		array(
 			'handle' => 'eo-shop-toolbar',

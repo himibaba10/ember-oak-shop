@@ -1,0 +1,49 @@
+/* The page shown after an order. */
+
+/* Heading and message, centred. */
+.wc-block-order-confirmation-status {
+	text-align: center;
+}
+
+.wc-block-order-confirmation-status p {
+	color: var(--wp--preset--color--ink-muted);
+}
+
+/* The arch with a tick, above the heading of a successful order. */
+.wc-block-order-confirmation-status .eo-order-tick {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72px;
+	height: 90px;
+	margin: 0 auto var(--wp--preset--spacing--50);
+	background: var(--wp--preset--color--surface-raised);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 999px 999px var(--wp--preset--border-radius--sm) var(--wp--preset--border-radius--sm);
+	color: var(--wp--preset--color--brand);
+}
+
+/* The order's facts, in one rounded box. */
+.wc-block-order-confirmation-summary ul.wc-block-order-confirmation-summary-list {
+	box-sizing: border-box;
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--preset--color--surface-raised);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--lg);
+	overflow-wrap: anywhere;
+}
+
+/* The totals table and the two addresses, rounded to match. */
+.wc-block-order-confirmation-totals table.wc-block-order-confirmation-totals__table {
+	background: var(--wp--preset--color--surface-raised);
+	border-color: var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--lg);
+}
+
+/* The doubled class outranks WooCommerce. */
+.wc-block-order-confirmation-shipping-address.wc-block-order-confirmation-shipping-address,
+.wc-block-order-confirmation-billing-address.wc-block-order-confirmation-billing-address {
+	background: var(--wp--preset--color--surface-raised);
+	border-color: var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--lg);
+}
