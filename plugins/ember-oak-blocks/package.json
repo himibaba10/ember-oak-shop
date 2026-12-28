@@ -15,10 +15,12 @@
 		"typecheck": "tsc"
 	},
 	"dependencies": {
+		"@wordpress/a11y": "latest",
 		"@wordpress/api-fetch": "latest",
 		"@wordpress/block-editor": "latest",
 		"@wordpress/blocks": "latest",
 		"@wordpress/components": "latest",
+		"@wordpress/data": "latest",
 		"@wordpress/element": "latest",
 		"@wordpress/html-entities": "latest",
 		"@wordpress/i18n": "latest",
