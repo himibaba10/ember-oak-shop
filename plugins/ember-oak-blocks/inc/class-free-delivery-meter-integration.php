@@ -55,29 +55,16 @@ class Free_Delivery_Meter_Integration implements IntegrationInterface {
 	/**
 	 * Data to pass from PHP to the script: the free delivery rule.
 	 *
-	 * Takes the first free shipping method with a minimum amount. A shop with
+	 * This fetches the shipping methods; Free_Delivery_Rule decides. A shop with
 	 * different amounts per zone would need to match the shopper's address.
 	 */
 	public function get_script_data() {
-		foreach ( \WC_Shipping_Zones::get_zones() as $zone ) {
-			foreach ( $zone['shipping_methods'] as $method ) {
-				// "either" also allows a coupon; "both" needs one, so skip it.
-				if (
-					'free_shipping' === $method->id
-					&& 'yes' === $method->enabled
-					&& in_array( $method->requires, array( 'min_amount', 'either' ), true )
-				) {
-					$minimum = (float) wc_format_decimal( $method->min_amount );
+		$zones = \WC_Shipping_Zones::get_zones();
 
-					return array(
-						// In cents, like the cart totals.
-						'threshold'       => (int) round( $minimum * 10 ** wc_get_price_decimals() ),
-						'ignoreDiscounts' => 'yes' === $method->ignore_discounts,
-					);
-				}
-			}
-		}
-
-		return array( 'threshold' => 0 );
+		return Free_Delivery_Rule::from_methods(
+			array_merge( ...array_column( $zones, 'shipping_methods' ) ),
+			wc_get_price_decimals(),
+			'wc_format_decimal'
+		);
 	}
 }

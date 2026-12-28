@@ -1,5 +1,16 @@
 # Changelog
 
+## Plugin 0.16.1 (2026-12-28)
+
+### Added
+
+- A shop notice the owner can edit, shown above the header
+- PHPUnit tests for the free delivery rule
+
+### Changed
+
+- The free delivery rule has its own class, so it can be tested
+
 ## Theme 0.30.0, plugin 0.15.1 (2026-12-28)
 
 First version of the shop.

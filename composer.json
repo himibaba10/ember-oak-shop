@@ -5,7 +5,8 @@
 	"license": "GPL-2.0-or-later",
 	"require-dev": {
 		"wp-coding-standards/wpcs": "^3.1",
-		"dealerdirect/phpcodesniffer-composer-installer": "^1.2"
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+		"phpunit/phpunit": "^10.5"
 	},
 	"config": {
 		"allow-plugins": {
@@ -13,6 +14,7 @@
 		}
 	},
 	"scripts": {
+		"test": "phpunit",
 		"lint": "phpcs",
 		"lint:fix": "phpcbf"
 	}

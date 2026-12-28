@@ -30,6 +30,7 @@ add_filter( '__experimental_woocommerce_blocks_add_data_attributes_to_block', __
  */
 function eo_register_free_delivery_meter( $registry ) {
 	// Loaded here because the interface only exists when WooCommerce is active.
+	require_once __DIR__ . '/class-free-delivery-rule.php';
 	require_once __DIR__ . '/class-free-delivery-meter-integration.php';
 
 	$registry->register( new Free_Delivery_Meter_Integration() );
