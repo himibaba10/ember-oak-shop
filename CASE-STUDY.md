@@ -5,6 +5,8 @@ A small WooCommerce candle shop, built as a block theme with custom Gutenberg bl
 **Live demo:** [gutenberg.reactiveferdous.com/ember-oak](https://gutenberg.reactiveferdous.com/ember-oak/)
 (test mode, no real orders) · **Code:** [ember-oak-shop](https://github.com/himibaba10/ember-oak-shop)
 
+![Ember & Oak home page](docs/screenshots/home.jpg)
+
 ## The project
 
 Ember & Oak is a fictional brand. I built it to go deeper into custom Gutenberg work: a shop a
@@ -26,6 +28,20 @@ My goals were:
 - An X button to remove items from the checkout summary
 - A shop notice the owner can edit
 - SSLCommerz card payments on the block checkout
+- Sales tax by state, set up with example rates
+- A WP-CLI command, `wp eo notice`, to manage the shop notice from the terminal
+
+### The basket
+
+The free delivery meter sits above the totals.
+
+![Basket with the free delivery meter and sales tax](docs/screenshots/basket.jpg)
+
+### The checkout
+
+An X removes an item from the summary, and SSLCommerz is offered beside cash on delivery.
+
+![Checkout with sales tax and SSLCommerz](docs/screenshots/checkout.jpg)
 
 ## Problems I solved
 
@@ -55,6 +71,15 @@ accepted a normal visit.
 **Cause:** the basket data starts with an empty currency code until the real data arrives.
 
 **Fix:** the meter now waits until there is a currency, and a test covers that case.
+
+### The delivery meter disagreed with WooCommerce about tax
+
+**Problem:** while testing tax, a basket got free delivery, but the meter still said "$4.00 away".
+
+**Cause:** when prices are shown with tax, WooCommerce counts the tax towards the minimum. The meter
+never did. The shop shows prices without tax, so I only found it by testing the other setting.
+
+**Fix:** PHP now tells the meter how the basket shows prices, and tests cover both cases.
 
 ### No way to remove an item on the checkout page
 
