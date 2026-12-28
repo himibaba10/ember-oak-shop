@@ -31,6 +31,7 @@ Ember & Oak is a fictional brand. This is a learning and portfolio project.
 - Remove an item from the order summary on the checkout page
 - Burn time and scent note fields on the product edit screen
 - A simpler delivery choice once free delivery applies
+- A shop notice the owner can edit under **WooCommerce > Shop notice**
 - Designed basket, checkout, order received and product templates
 
 ## Skills shown
@@ -40,7 +41,8 @@ Ember & Oak is a fictional brand. This is a learning and portfolio project.
 - **React and data:** TypeScript, `useSelect`, `useDispatch`, `apiFetch`
 - **WooCommerce:** block templates, hooks, checkout filters, Cart inner blocks and the cart data store
 - **Theme:** design tokens in `theme.json`, patterns and custom block bindings
-- **Quality:** WordPress coding standards, ESLint, Stylelint and Vitest
+- **Security:** capability checks, nonces, sanitising input and escaping output
+- **Quality:** WordPress coding standards, ESLint, Stylelint, Vitest and PHPUnit
 
 ## Requirements
 
@@ -83,11 +85,12 @@ npm run lint:css
 npm run test:unit
 ```
 
-PHP coding standards, from the repository root:
+PHP coding standards and tests, from the repository root:
 
 ```bash
 composer install
 composer lint
+composer test
 ```
 
 ## Credits and licence
