@@ -1,0 +1,61 @@
+<?php
+/**
+ * The Free Delivery Meter's script, as WooCommerce's Cart block expects it.
+ *
+ * @package EmberOak
+ */
+
+namespace EmberOak\Blocks;
+
+use Automattic\WooCommerce\Blocks\Integrations\IntegrationInterface;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * WooCommerce loads these scripts before the Cart block draws itself.
+ */
+class Free_Delivery_Meter_Integration implements IntegrationInterface {
+
+	/**
+	 * A unique name for this integration.
+	 */
+	public function get_name() {
+		return 'ember-oak-free-delivery-meter';
+	}
+
+	/**
+	 * Register the script. WooCommerce decides when to load it.
+	 */
+	public function initialize() {
+		$asset = require dirname( __DIR__ ) . '/build/free-delivery-meter-view/index.asset.php';
+
+		wp_register_script(
+			'eo-free-delivery-meter',
+			plugins_url( 'build/free-delivery-meter-view/index.js', __DIR__ ),
+			array( ...$asset['dependencies'], 'wc-blocks-checkout' ),
+			$asset['version'],
+			array( 'in_footer' => true )
+		);
+	}
+
+	/**
+	 * Scripts for the cart page.
+	 */
+	public function get_script_handles() {
+		return array( 'eo-free-delivery-meter' );
+	}
+
+	/**
+	 * Scripts for the editor. Ours is already loaded through block.json.
+	 */
+	public function get_editor_script_handles() {
+		return array();
+	}
+
+	/**
+	 * Data to pass from PHP to the script. Nothing yet.
+	 */
+	public function get_script_data() {
+		return array();
+	}
+}
