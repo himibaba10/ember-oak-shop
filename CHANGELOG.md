@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.17.1 (2026-12-29)
+
+### Fixed
+
+- SSLCommerz payment page opening with "405 Method Not Allowed"
+
 ## Plugin 0.17.0 (2026-12-29)
 
 ### Added
