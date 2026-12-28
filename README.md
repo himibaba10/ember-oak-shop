@@ -3,7 +3,7 @@
 A small online candle shop, built as a **WooCommerce block theme with custom Gutenberg blocks**.
 Ember & Oak is a fictional brand. This is a learning and portfolio project.
 
-**Live demo:** not deployed yet.
+**Live demo:** [gutenberg.reactiveferdous.com/ember-oak](https://gutenberg.reactiveferdous.com/ember-oak/)
 
 ## What is in here
 

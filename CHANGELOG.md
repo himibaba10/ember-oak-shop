@@ -2,7 +2,7 @@
 
 ## Theme 0.30.0, plugin 0.15.1 (2026-12-28)
 
-First version of the shop. Not deployed yet.
+First version of the shop.
 
 ### Added
 
