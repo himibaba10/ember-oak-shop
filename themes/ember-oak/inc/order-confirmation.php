@@ -52,3 +52,24 @@ function eo_order_received_text( $text, $order = null ) {
 	return esc_html__( 'We will pour, pack and send it.', 'ember-oak' );
 }
 add_filter( 'woocommerce_thankyou_order_received_text', 'eo_order_received_text', 10, 2 );
+
+/**
+ * Don't ask for cash for an order that was cancelled or failed.
+ *
+ * @param int $order_id The order's ID.
+ */
+function eo_hide_cash_instructions( $order_id ) {
+	$order = wc_get_order( $order_id );
+
+	if ( ! $order || ! $order->has_status( array( 'cancelled', 'failed' ) ) ) {
+		return;
+	}
+
+	$gateways = WC()->payment_gateways()->payment_gateways();
+
+	if ( isset( $gateways['cod'] ) ) {
+		remove_action( 'woocommerce_thankyou_cod', array( $gateways['cod'], 'thankyou_page' ) );
+	}
+}
+// Priority 1, so it runs before the gateway prints at 10.
+add_action( 'woocommerce_thankyou_cod', 'eo_hide_cash_instructions', 1 );

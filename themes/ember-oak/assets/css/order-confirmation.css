@@ -130,3 +130,19 @@
 	padding: 0;
 	border: 0;
 }
+
+/* A failed order: paying again is the one main action. */
+.wc-block-order-confirmation-status__actions a.button:first-child {
+	display: inline-block;
+	margin-right: 16px;
+	padding: 12px 48px;
+	background: var(--wp--preset--color--ember);
+	border-radius: var(--wp--preset--border-radius--md);
+	color: var(--wp--preset--color--on-ember);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.wc-block-order-confirmation-status p.wc-block-order-confirmation-status__actions {
+	margin-top: 24px;
+}
