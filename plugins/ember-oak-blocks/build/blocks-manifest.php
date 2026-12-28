@@ -195,8 +195,14 @@ return array(
 				'margin' => true
 			)
 		),
+		'attributes' => array(
+			'mediaId' => array(
+				'type' => 'number'
+			)
+		),
 		'textdomain' => 'ember-oak',
 		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	)
 );

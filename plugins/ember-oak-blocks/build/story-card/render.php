@@ -9,7 +9,26 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$media_id = absint( $attributes['mediaId'] ?? 0 );
 ?>
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
-	<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Saved block markup. ?>
+	<?php
+	if ( $media_id ) {
+		// Gives alt text, size, lazy loading and smaller copies for phones.
+		echo wp_get_attachment_image(
+			$media_id,
+			'large',
+			false,
+			array(
+				'class' => 'eo-story-card__photo',
+				// Wider than the frame, because a landscape photo is cropped to fill it.
+				'sizes' => '(max-width: 520px) 150vw, 900px',
+			)
+		);
+	}
+	?>
+	<div class="eo-story-card__content">
+		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Saved block markup. ?>
+	</div>
 </div>
