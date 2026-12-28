@@ -10,6 +10,7 @@
 /.vscode/*
 !/.vscode/settings.json
 !/README.md
+!/CHANGELOG.md
 !/ember-oak-design/
 !/ember-oak-seed/
 !/ember-oak-seed/

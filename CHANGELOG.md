@@ -1,0 +1,29 @@
+# Changelog
+
+## Theme 0.30.0, plugin 0.15.1 (2026-12-28)
+
+First version of the shop. Not deployed yet.
+
+### Added
+
+- Block theme with header, footer, home page patterns and self-hosted fonts
+- Shop, product, basket, checkout and order received templates
+- "Page without title" template
+- Blocks: Product Highlight, Category Filter, Product Badge, Product Facts, Scent Notes,
+  Story Card and Free Delivery Meter
+- Product fields for burn time and scent notes
+- Removing an item from the checkout order summary
+- Demo products
+- Vitest tests for the free delivery calculation
+
+### Changed
+
+- Delivery choices are simpler once free delivery applies
+- Blocks are written in TypeScript
+- Lighter product photos, with the first row loaded right away
+
+### Fixed
+
+- Sold-out sizes can no longer be chosen
+- Keyboard focus shows on the quantity controls
+- Cancelled and failed orders no longer ask for cash payment
