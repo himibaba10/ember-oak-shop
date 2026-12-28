@@ -64,6 +64,14 @@ function eo_enqueue_block_styles() {
 		)
 	);
 	wp_enqueue_block_style(
+		'woocommerce/cart',
+		array(
+			'handle' => 'eo-cart',
+			'src'    => get_theme_file_uri( 'assets/css/cart.css' ),
+			'path'   => get_theme_file_path( 'assets/css/cart.css' ),
+		)
+	);
+	wp_enqueue_block_style(
 		'woocommerce/catalog-sorting',
 		array(
 			'handle' => 'eo-shop-toolbar',

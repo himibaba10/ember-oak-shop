@@ -1,0 +1,125 @@
+/*
+ * The basket page. WooCommerce's Cart block has no settings for these shapes.
+ */
+
+/* Two thirds for the candles, one third for the totals. */
+.wp-block-woocommerce-filled-cart-block.wc-block-cart.is-large {
+	gap: var(--wp--preset--spacing--80);
+}
+
+.wp-block-woocommerce-filled-cart-block.wc-block-cart.is-large .wc-block-cart__main {
+	flex: 2 1 0;
+	width: auto;
+	padding: 0;
+}
+
+.wp-block-woocommerce-filled-cart-block.wc-block-cart.is-large .wc-block-cart__sidebar {
+	flex: 1 1 0;
+	width: auto;
+}
+
+/* The totals box. */
+.wp-block-woocommerce-filled-cart-block.wc-block-cart .wc-block-cart__sidebar {
+	align-self: flex-start;
+	box-sizing: border-box;
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--preset--color--surface-raised);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--lg);
+}
+
+.wc-block-cart .wc-block-cart__sidebar .wc-block-cart__totals-title {
+	margin: 0;
+	padding: 0 0 var(--wp--preset--spacing--40);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--heading-small);
+	text-align: left;
+	text-transform: none;
+}
+
+.wc-block-cart .wc-block-cart__sidebar .wc-block-components-totals-item,
+.wc-block-cart .wc-block-cart__sidebar .wc-block-components-panel__button,
+.wc-block-cart .wc-block-cart__sidebar .wc-block-components-panel__content,
+.wc-block-cart .wc-block-cart__sidebar .wc-block-components-totals-shipping,
+.wc-block-cart .wc-block-cart__sidebar .wc-block-cart__submit {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.wc-block-cart .wc-block-components-totals-footer-item .wc-block-components-totals-item__value {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 28px;
+}
+
+.wc-block-cart .wc-block-cart__submit-button {
+	min-height: 52px;
+	border-radius: var(--wp--preset--border-radius--md);
+}
+
+/* The candles. Arch photos, like everywhere else. */
+.wc-block-cart table.wc-block-cart-items .wc-block-cart-items__header-image,
+.wc-block-cart table.wc-block-cart-items .wc-block-cart-item__image {
+	width: 120px;
+	padding-right: var(--wp--preset--spacing--50);
+}
+
+.wc-block-cart table.wc-block-cart-items .wc-block-cart-item__image img {
+	width: 96px;
+	max-width: none;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: var(--wp--preset--border-radius--arch) var(--wp--preset--border-radius--arch) var(--wp--preset--border-radius--sm) var(--wp--preset--border-radius--sm);
+}
+
+.wc-block-cart .wc-block-cart-item__product .wc-block-components-product-name {
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--heading-small);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wc-block-cart .wc-block-cart-item__product .wc-block-components-product-metadata {
+	color: var(--wp--preset--color--ink-muted);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.wc-block-cart .wc-block-cart-item__total .wc-block-components-product-price__value {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+}
+
+/* The same quantity box as the product page. */
+.wc-block-cart .wc-block-cart-item__quantity .wc-block-components-quantity-selector {
+	min-height: 44px;
+	background: var(--wp--preset--color--surface-raised);
+	border: 2px solid var(--wp--preset--color--line-strong);
+	border-radius: var(--wp--preset--border-radius--md);
+}
+
+.wc-block-cart .wc-block-components-quantity-selector input:focus-visible,
+.wc-block-cart .wc-block-components-quantity-selector button:focus-visible {
+	outline: 2px solid var(--wp--preset--color--focus);
+	outline-offset: -2px;
+}
+
+/* WooCommerce sets these classes on narrow screens. */
+.wc-block-cart.is-mobile table.wc-block-cart-items .wc-block-cart-item__image,
+.wc-block-cart.is-small table.wc-block-cart-items .wc-block-cart-item__image {
+	width: 72px;
+	padding-right: var(--wp--preset--spacing--40);
+}
+
+.wc-block-cart.is-mobile table.wc-block-cart-items .wc-block-cart-item__image img,
+.wc-block-cart.is-small table.wc-block-cart-items .wc-block-cart-item__image img {
+	width: 72px;
+}
+
+/* Column names, styled like the design's small labels. */
+.wc-block-cart table.wc-block-cart-items .wc-block-cart-items__header {
+	color: var(--wp--preset--color--ink-muted);
+	font-size: var(--wp--preset--font-size--label);
+	font-weight: 700;
+	letter-spacing: 1.2px;
+}
