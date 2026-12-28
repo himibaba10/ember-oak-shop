@@ -10,6 +10,7 @@ import type { BlockEditProps } from '@wordpress/blocks';
 import { ToolbarButton, ToolbarGroup } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
+import { ALLOWED_BLOCKS } from './constants';
 
 export type Attributes = {
 	mediaId?: number;
@@ -26,8 +27,6 @@ type Media = {
 type CoreSelect = {
 	getEntityRecord: ( kind: string, name: string, id: number ) => unknown;
 };
-
-const ALLOWED_BLOCKS = [ 'core/paragraph', 'core/heading', 'core/buttons' ];
 
 export default function Edit( {
 	attributes: { mediaId, mediaSide },
