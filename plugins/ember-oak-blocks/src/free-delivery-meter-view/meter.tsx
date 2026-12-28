@@ -14,8 +14,23 @@ type CartSelect = {
 	getCartData: () => { totals: Totals };
 };
 
-// Typed in for now. Step 4 reads it from the shipping settings.
-const THRESHOLD = 6000;
+// What get_script_data() sends from PHP.
+type Rule = { threshold: number; ignoreDiscounts?: boolean };
+
+type WooWindow = Window & {
+	wc: {
+		wcSettings: {
+			getSetting: ( name: string, fallback: Rule ) => Rule;
+		};
+	};
+};
+
+// WooCommerce files it under our integration's name, plus "_data".
+const { threshold, ignoreDiscounts } = (
+	window as unknown as WooWindow
+ ).wc.wcSettings.getSetting( 'ember-oak-free-delivery-meter_data', {
+	threshold: 0,
+} );
 
 export default function Meter() {
 	// Runs again, and redraws, whenever the basket changes.
@@ -26,10 +41,10 @@ export default function Meter() {
 		[]
 	);
 
-	// What the shopper pays for the candles, after any coupon.
-	const amount =
-		Number( totals.total_items ) - Number( totals.total_discount );
-	const progress = getDeliveryProgress( amount, THRESHOLD );
+	// A coupon lowers the amount, unless the shipping setting says to ignore it.
+	const discount = ignoreDiscounts ? 0 : Number( totals.total_discount );
+	const amount = Number( totals.total_items ) - discount;
+	const progress = getDeliveryProgress( amount, threshold );
 
 	if ( ! progress ) {
 		return null;

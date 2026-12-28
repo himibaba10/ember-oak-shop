@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Ember & Oak Blocks
  * Description:       Custom blocks for the Ember & Oak candle shop.
- * Version:           0.13.0
+ * Version:           0.14.0
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Ferdous Ahmed

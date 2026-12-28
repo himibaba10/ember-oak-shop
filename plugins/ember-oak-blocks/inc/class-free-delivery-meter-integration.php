@@ -32,7 +32,7 @@ class Free_Delivery_Meter_Integration implements IntegrationInterface {
 		wp_register_script(
 			'eo-free-delivery-meter',
 			plugins_url( 'build/free-delivery-meter-view/index.js', __DIR__ ),
-			array( ...$asset['dependencies'], 'wc-blocks-checkout', 'wc-blocks-data-store' ),
+			array( ...$asset['dependencies'], 'wc-blocks-checkout', 'wc-blocks-data-store', 'wc-settings' ),
 			$asset['version'],
 			array( 'in_footer' => true )
 		);
@@ -53,9 +53,31 @@ class Free_Delivery_Meter_Integration implements IntegrationInterface {
 	}
 
 	/**
-	 * Data to pass from PHP to the script. Nothing yet.
+	 * Data to pass from PHP to the script: the free delivery rule.
+	 *
+	 * Takes the first free shipping method with a minimum amount. A shop with
+	 * different amounts per zone would need to match the shopper's address.
 	 */
 	public function get_script_data() {
-		return array();
+		foreach ( \WC_Shipping_Zones::get_zones() as $zone ) {
+			foreach ( $zone['shipping_methods'] as $method ) {
+				// "either" also allows a coupon; "both" needs one, so skip it.
+				if (
+					'free_shipping' === $method->id
+					&& 'yes' === $method->enabled
+					&& in_array( $method->requires, array( 'min_amount', 'either' ), true )
+				) {
+					$minimum = (float) wc_format_decimal( $method->min_amount );
+
+					return array(
+						// In cents, like the cart totals.
+						'threshold'       => (int) round( $minimum * 10 ** wc_get_price_decimals() ),
+						'ignoreDiscounts' => 'yes' === $method->ignore_discounts,
+					);
+				}
+			}
+		}
+
+		return array( 'threshold' => 0 );
 	}
 }
