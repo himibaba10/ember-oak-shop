@@ -41,7 +41,8 @@ return array(
 			'multiple' => false
 		),
 		'textdomain' => 'ember-oak',
-		'editorScript' => 'file:./index.js'
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css'
 	),
 	'product-badge' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',

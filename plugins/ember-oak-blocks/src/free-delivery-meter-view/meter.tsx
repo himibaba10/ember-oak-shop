@@ -1,5 +1,6 @@
 import { useSelect } from '@wordpress/data';
 import { __, sprintf } from '@wordpress/i18n';
+import { formatMoney } from './format';
 import { getDeliveryProgress } from './progress';
 
 // The parts of WooCommerce's cart totals we use. Money is a string of cents.
@@ -50,25 +51,38 @@ export default function Meter() {
 		return null;
 	}
 
-	const left = new Intl.NumberFormat( 'en-US', {
-		style: 'currency',
-		currency: totals.currency_code,
-	} ).format( progress.remaining / 10 ** totals.currency_minor_unit );
+	const left = formatMoney(
+		progress.remaining,
+		totals.currency_code,
+		totals.currency_minor_unit
+	);
+
+	// The basket hasn't arrived yet. This runs again when it does.
+	if ( left === null ) {
+		return null;
+	}
+
+	const message = progress.isFree
+		? __( 'You’ve got free delivery.', 'ember-oak' )
+		: sprintf(
+				/* translators: %s: an amount of money, such as $18.00. */
+				__( 'You’re %s away from free delivery.', 'ember-oak' ),
+				left
+			);
 
 	return (
-		<div className="wp-block-ember-oak-free-delivery-meter">
-			<p>
-				{ progress.isFree
-					? __( 'You’ve got free delivery.', 'ember-oak' )
-					: sprintf(
-							/* translators: %s: an amount of money, such as $18.00. */
-							__(
-								'You’re %s away from free delivery.',
-								'ember-oak'
-							),
-							left
-						) }
-			</p>
+		<div
+			className={ `wp-block-ember-oak-free-delivery-meter${
+				progress.isFree ? ' is-free' : ''
+			}` }
+		>
+			{ /* role="status": screen readers read the new message out. */ }
+			<p role="status">{ message }</p>
+			<progress
+				max={ 100 }
+				value={ progress.percent }
+				aria-label={ __( 'Progress to free delivery', 'ember-oak' ) }
+			/>
 		</div>
 	);
 }
