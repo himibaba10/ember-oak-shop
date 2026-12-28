@@ -12,6 +12,7 @@
 		"packages-update": "wp-scripts packages-update",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"start": "wp-scripts start --source-path=src/blocks --blocks-manifest --experimental-modules",
+		"test:unit": "wp-scripts test-unit-js",
 		"typecheck": "tsc"
 	},
 	"dependencies": {
@@ -31,6 +32,8 @@
 		"@types/react-dom": "^18.3.7",
 		"@wordpress/rich-text": "^9.1.1",
 		"@wordpress/scripts": "^38.0.1",
-		"typescript": "^5.9.3"
+		"typescript": "^5.9.3",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
 	}
 }
