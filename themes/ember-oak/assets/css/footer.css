@@ -15,7 +15,8 @@
 	color: var(--wp--preset--color--ink);
 }
 
-/* The homepage ends on a full-width banner, so the footer sits flush against it. */
-.home footer.wp-block-template-part {
+/* Pages that end on a full-width banner, so the footer sits flush against it. */
+.home footer.wp-block-template-part,
+.page-template-page-no-title footer.wp-block-template-part {
 	margin-block-start: 0;
 }

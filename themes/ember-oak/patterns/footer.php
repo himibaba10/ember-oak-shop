@@ -82,7 +82,7 @@
 			<!-- wp:list {"className":"eo-footer__links"} -->
 			<ul class="wp-block-list eo-footer__links">
 				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Our story', 'ember-oak' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/our-story/' ) ); ?>"><?php esc_html_e( 'Our story', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
 				<li><a href="#"><?php esc_html_e( 'Journal', 'ember-oak' ); ?></a></li>
