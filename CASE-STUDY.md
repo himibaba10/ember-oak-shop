@@ -1,0 +1,91 @@
+# Case study: Ember & Oak
+
+A small WooCommerce candle shop, built as a block theme with custom Gutenberg blocks.
+
+**Live demo:** [gutenberg.reactiveferdous.com/ember-oak](https://gutenberg.reactiveferdous.com/ember-oak/)
+(test mode, no real orders) · **Code:** [ember-oak-shop](https://github.com/himibaba10/ember-oak-shop)
+
+## The project
+
+Ember & Oak is a fictional brand. I built it to go deeper into custom Gutenberg work: a shop a
+client could edit safely, without breaking the design.
+
+My goals were:
+
+- A block theme with the design held in `theme.json`
+- Custom blocks only where core blocks could not do the job
+- A WooCommerce basket and checkout that match the rest of the site
+- Code that is tested, and deployed with Git
+
+## What I built
+
+- A block theme with templates, patterns and self-hosted fonts
+- Seven blocks, including a Story Card with inner blocks and a Product Highlight that adds to
+  the basket without reloading the page
+- A free delivery meter in the basket
+- An X button to remove items from the checkout summary
+- A shop notice the owner can edit
+- SSLCommerz card payments on the block checkout
+
+## Problems I solved
+
+### A payment gateway that did not support the block checkout
+
+**Problem:** SSLCommerz was set up and switched on, but the checkout offered only cash on delivery.
+
+**Cause:** its plugin supports the older shortcode checkout, not the block checkout.
+
+**Fix:** I registered it as a block payment method from my own plugin, with a small PHP class and
+React script. The SSLCommerz plugin still takes the payment, and I did not edit its files. Only the
+title and description are sent to the browser, never the store password.
+
+### "405 Method Not Allowed" on the way to payment
+
+**Problem:** on the live site, placing an order led to an error page.
+
+**Cause:** the gateway's plugin sends the shopper with a POST form, and the payment address only
+accepted a normal visit.
+
+**Fix:** a short script, loaded on that one page, visits the address normally instead.
+
+### The delivery meter crashed while the basket loaded
+
+**Problem:** the basket showed "Invalid currency code" where the meter should be.
+
+**Cause:** the basket data starts with an empty currency code until the real data arrives.
+
+**Fix:** the meter now waits until there is a currency, and a test covers that case.
+
+### No way to remove an item on the checkout page
+
+**Problem:** a shopper had to go back to the basket to drop an item.
+
+**Fix:** a React component adds an X to each row of the order summary. It uses WooCommerce's basket
+store, tells screen reader users what was removed, and moves keyboard focus to another button.
+
+## Quality
+
+- **Tests:** six Vitest tests for the delivery meter and five PHPUnit tests for the delivery rule
+- **Standards:** WordPress coding standards, ESLint and Stylelint
+- **Security:** capability checks, nonces, cleaned input and escaped output, tried against missing
+  nonces and accounts without permission
+
+### Lighthouse on mobile
+
+PageSpeed Insights, 28 December 2026, one run per page:
+
+| Page | Performance | Accessibility | Best practices |
+|---|---|---|---|
+| Home | 97 | 100 | 100 |
+| Shop | 97 | 100 | 100 |
+| Product | 95 | 100 | 100 |
+| Our story | 97 | 100 | 100 |
+
+SEO scored lower, mainly because the demo is hidden from search engines on purpose.
+
+## What I would improve
+
+- **Basket and checkout speed.** On my own computer they scored 65 and 47 for performance, where the
+  home page scored 61. Most of the script time was in WordPress and WooCommerce files.
+- **Unfinished links.** Some buttons and footer links lead nowhere yet.
+- **Payment testing.** A successful payment is tested; failed and cancelled ones are not.
