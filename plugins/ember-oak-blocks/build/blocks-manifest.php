@@ -24,6 +24,26 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'free-delivery-meter' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'ember-oak/free-delivery-meter',
+		'version' => '0.1.0',
+		'title' => 'Free Delivery Meter',
+		'category' => 'woocommerce',
+		'icon' => 'car',
+		'description' => 'Shows how much more earns free delivery.',
+		'parent' => array(
+			'woocommerce/cart-totals-block'
+		),
+		'supports' => array(
+			'html' => false,
+			'multiple' => false
+		),
+		'textdomain' => 'ember-oak',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css'
+	),
 	'product-badge' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
