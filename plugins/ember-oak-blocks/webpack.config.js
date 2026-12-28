@@ -21,6 +21,10 @@ module.exports = [
 				__dirname,
 				'src/free-delivery-meter-view/index.tsx'
 			),
+			'sslcommerz-checkout/index': path.resolve(
+				__dirname,
+				'src/sslcommerz-checkout/index.tsx'
+			),
 		} ),
 	},
 	modules,

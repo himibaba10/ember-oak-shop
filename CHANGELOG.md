@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.17.0 (2026-12-29)
+
+### Added
+
+- SSLCommerz can be chosen on the block checkout, which its own plugin does not support
+
 ## Plugin 0.16.1 (2026-12-28)
 
 ### Added

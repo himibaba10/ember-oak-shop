@@ -32,6 +32,8 @@ Ember & Oak is a fictional brand. This is a learning and portfolio project.
 - Burn time and scent note fields on the product edit screen
 - A simpler delivery choice once free delivery applies
 - A shop notice the owner can edit under **WooCommerce > Shop notice**
+- SSLCommerz payments on the block checkout. Needs the SSLCommerz plugin, and the
+  checkout phone field set to required
 - Designed basket, checkout, order received and product templates
 
 ## Skills shown
