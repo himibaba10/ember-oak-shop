@@ -179,5 +179,24 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
+	),
+	'story-card' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'ember-oak/story-card',
+		'version' => '0.1.0',
+		'title' => 'Story Card',
+		'category' => 'design',
+		'icon' => 'align-pull-left',
+		'description' => 'An arched photo beside your own words.',
+		'supports' => array(
+			'html' => false,
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'textdomain' => 'ember-oak',
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php'
 	)
 );
