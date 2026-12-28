@@ -115,3 +115,19 @@
 	border-color: var(--wp--preset--color--line);
 	border-radius: var(--wp--preset--border-radius--lg);
 }
+
+/* The screen shown when the last item goes. Keep its padding inside the width,
+   or the text is cut off on phones. */
+.wc-block-checkout-empty {
+	box-sizing: border-box;
+}
+
+/* The cart drawing only: its other path is an invisible square. */
+.wc-block-checkout-empty .wc-block-checkout-empty__image path:not([fill="none"]) {
+	fill: currentcolor;
+}
+
+/* WordPress's button style fills its parent's height, which is the whole box. */
+.wc-block-checkout-empty .wp-block-button__link {
+	height: auto;
+}
