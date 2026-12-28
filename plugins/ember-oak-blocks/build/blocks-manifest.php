@@ -191,6 +191,9 @@ return array(
 		'description' => 'An arched photo beside your own words.',
 		'supports' => array(
 			'html' => false,
+			'align' => array(
+				'wide'
+			),
 			'spacing' => array(
 				'margin' => true
 			)
@@ -198,6 +201,14 @@ return array(
 		'attributes' => array(
 			'mediaId' => array(
 				'type' => 'number'
+			),
+			'mediaSide' => array(
+				'type' => 'string',
+				'default' => 'left'
+			),
+			'align' => array(
+				'type' => 'string',
+				'default' => 'wide'
 			)
 		),
 		'textdomain' => 'ember-oak',

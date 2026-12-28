@@ -9,10 +9,13 @@
 	"description": "An arched photo beside your own words.",
 	"supports": {
 		"html": false,
+		"align": [ "wide" ],
 		"spacing": { "margin": true }
 	},
 	"attributes": {
-		"mediaId": { "type": "number" }
+		"mediaId": { "type": "number" },
+		"mediaSide": { "type": "string", "default": "left" },
+		"align": { "type": "string", "default": "wide" }
 	},
 	"textdomain": "ember-oak",
 	"editorScript": "file:./index.js",

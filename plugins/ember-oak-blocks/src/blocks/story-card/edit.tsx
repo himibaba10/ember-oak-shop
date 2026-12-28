@@ -13,6 +13,7 @@ import { __ } from '@wordpress/i18n';
 
 export type Attributes = {
 	mediaId?: number;
+	mediaSide: 'left' | 'right';
 };
 
 type Media = {
@@ -29,7 +30,7 @@ type CoreSelect = {
 const ALLOWED_BLOCKS = [ 'core/paragraph', 'core/heading', 'core/buttons' ];
 
 export default function Edit( {
-	attributes: { mediaId },
+	attributes: { mediaId, mediaSide },
 	setAttributes,
 }: BlockEditProps< Attributes > ) {
 	// We save only the ID, so look the picture up to show it here.
@@ -84,8 +85,30 @@ export default function Edit( {
 		}
 	);
 
+	const blockProps = useBlockProps( {
+		className: mediaSide === 'right' ? 'is-media-right' : undefined,
+	} );
+
 	return (
 		<>
+			<BlockControls group="block">
+				<ToolbarGroup>
+					<ToolbarButton
+						icon="align-pull-left"
+						label={ __( 'Photo left', 'ember-oak' ) }
+						isPressed={ mediaSide === 'left' }
+						onClick={ () => setAttributes( { mediaSide: 'left' } ) }
+					/>
+					<ToolbarButton
+						icon="align-pull-right"
+						label={ __( 'Photo right', 'ember-oak' ) }
+						isPressed={ mediaSide === 'right' }
+						onClick={ () =>
+							setAttributes( { mediaSide: 'right' } )
+						}
+					/>
+				</ToolbarGroup>
+			</BlockControls>
 			{ mediaId && (
 				<BlockControls group="other">
 					<MediaUploadCheck>
@@ -108,7 +131,7 @@ export default function Edit( {
 					</ToolbarGroup>
 				</BlockControls>
 			) }
-			<div { ...useBlockProps() }>
+			<div { ...blockProps }>
 				{ mediaId ? (
 					url && (
 						<img
@@ -120,6 +143,7 @@ export default function Edit( {
 				) : (
 					<MediaUploadCheck>
 						<MediaPlaceholder
+							className="eo-story-card__picker"
 							labels={ {
 								title: __( 'Story photo', 'ember-oak' ),
 							} }

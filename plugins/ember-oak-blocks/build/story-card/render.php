@@ -11,8 +11,9 @@
 defined( 'ABSPATH' ) || exit;
 
 $media_id = absint( $attributes['mediaId'] ?? 0 );
+$side     = 'right' === ( $attributes['mediaSide'] ?? '' ) ? array( 'class' => 'is-media-right' ) : array();
 ?>
-<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
+<div <?php echo get_block_wrapper_attributes( $side ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by WordPress. ?>>
 	<?php
 	if ( $media_id ) {
 		// Gives alt text, size, lazy loading and smaller copies for phones.
