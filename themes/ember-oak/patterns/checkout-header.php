@@ -15,7 +15,7 @@
 	<div class="wp-block-group alignwide">
 		<!-- wp:site-title {"level":0} /-->
 
-		<!-- wp:woocommerce/cart-link {"content":<?php echo wp_json_encode( __( 'Back to basket', 'ember-oak' ) ); ?>} /-->
+		<!-- wp:woocommerce/cart-link {"cartIcon":"bag","content":<?php echo wp_json_encode( __( 'Back to basket', 'ember-oak' ) ); ?>} /-->
 	</div>
 	<!-- /wp:group -->
 </div>

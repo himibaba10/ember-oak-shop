@@ -73,3 +73,45 @@
 	object-fit: cover;
 	border-radius: var(--wp--preset--border-radius--arch) var(--wp--preset--border-radius--arch) var(--wp--preset--border-radius--sm) var(--wp--preset--border-radius--sm);
 }
+
+/* The quantity on each photo. WooCommerce draws it cream on cream here. */
+.wc-block-checkout .wc-block-components-order-summary-item__quantity {
+	background: var(--wp--preset--color--brand);
+	border-color: var(--wp--preset--color--brand);
+	color: var(--wp--preset--color--on-brand);
+}
+
+/* WooCommerce colours the number's own span white, so set that too. */
+.wc-block-checkout.has-dark-controls .wc-block-components-order-summary-item__quantity span {
+	color: var(--wp--preset--color--on-brand);
+}
+
+/* Inputs, rounded and raised like the design's. Errors keep their red border. */
+.wc-block-checkout.has-dark-controls .wc-block-components-form .wc-block-components-text-input input[type],
+.wc-block-checkout.has-dark-controls .wc-block-components-textarea,
+.wc-block-checkout.has-dark-controls .wc-blocks-components-select .wc-blocks-components-select__select {
+	background-color: var(--wp--preset--color--surface-raised);
+	border-width: 2px;
+	border-radius: var(--wp--preset--border-radius--md);
+}
+
+.wc-block-checkout.has-dark-controls .wc-block-components-form .wc-block-components-text-input:not(.has-error) input[type],
+.wc-block-checkout.has-dark-controls .wc-block-components-textarea,
+.wc-block-checkout.has-dark-controls .wc-blocks-components-select:not(.has-error) .wc-blocks-components-select__select {
+	border-color: var(--wp--preset--color--line-strong);
+}
+
+/* The delivery and payment choices. The doubled class outranks WooCommerce. */
+.wc-block-checkout.wc-block-checkout .wc-block-components-radio-control::after,
+.wc-block-checkout.wc-block-checkout .wc-block-components-radio-control__option,
+.wc-block-checkout.wc-block-checkout .wc-block-components-radio-control-accordion-option,
+.wc-block-checkout.wc-block-checkout .wc-block-components-radio-control-accordion-option::after {
+	border-radius: var(--wp--preset--border-radius--md);
+}
+
+/* The second copy of the order summary, shown on phones above the button. */
+.wc-block-checkout .checkout-order-summary-block-fill {
+	background: var(--wp--preset--color--surface-raised);
+	border-color: var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--lg);
+}
