@@ -1,12 +1,11 @@
 import { useSelect } from '@wordpress/data';
 import { __, sprintf } from '@wordpress/i18n';
+import { getQualifyingAmount, type AmountTotals } from './amount';
 import { formatMoney } from './format';
 import { getDeliveryProgress } from './progress';
 
 // The parts of WooCommerce's cart totals we use. Money is a string of cents.
-type Totals = {
-	total_items: string;
-	total_discount: string;
+type Totals = AmountTotals & {
 	currency_code: string;
 	currency_minor_unit: number;
 };
@@ -16,7 +15,11 @@ type CartSelect = {
 };
 
 // What get_script_data() sends from PHP.
-type Rule = { threshold: number; ignoreDiscounts?: boolean };
+type Rule = {
+	threshold: number;
+	ignoreDiscounts?: boolean;
+	includesTax?: boolean;
+};
 
 type WooWindow = Window & {
 	wc: {
@@ -27,7 +30,7 @@ type WooWindow = Window & {
 };
 
 // WooCommerce files it under our integration's name, plus "_data".
-const { threshold, ignoreDiscounts } = (
+const { threshold, ignoreDiscounts, includesTax } = (
 	window as unknown as WooWindow
  ).wc.wcSettings.getSetting( 'ember-oak-free-delivery-meter_data', {
 	threshold: 0,
@@ -42,9 +45,11 @@ export default function Meter() {
 		[]
 	);
 
-	// A coupon lowers the amount, unless the shipping setting says to ignore it.
-	const discount = ignoreDiscounts ? 0 : Number( totals.total_discount );
-	const amount = Number( totals.total_items ) - discount;
+	// The same sum WooCommerce uses to decide on free delivery.
+	const amount = getQualifyingAmount( totals, {
+		ignoreDiscounts,
+		includesTax,
+	} );
 	const progress = getDeliveryProgress( amount, threshold );
 
 	if ( ! progress ) {

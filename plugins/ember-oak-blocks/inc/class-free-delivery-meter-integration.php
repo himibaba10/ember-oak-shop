@@ -61,10 +61,15 @@ class Free_Delivery_Meter_Integration implements IntegrationInterface {
 	public function get_script_data() {
 		$zones = \WC_Shipping_Zones::get_zones();
 
-		return Free_Delivery_Rule::from_methods(
+		$rule = Free_Delivery_Rule::from_methods(
 			array_merge( ...array_column( $zones, 'shipping_methods' ) ),
 			wc_get_price_decimals(),
 			'wc_format_decimal'
 		);
+
+		// WooCommerce counts tax towards the minimum when the cart shows it.
+		$rule['includesTax'] = wc_tax_enabled() && 'incl' === get_option( 'woocommerce_tax_display_cart' );
+
+		return $rule;
 	}
 }

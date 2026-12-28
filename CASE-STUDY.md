@@ -65,7 +65,7 @@ store, tells screen reader users what was removed, and moves keyboard focus to a
 
 ## Quality
 
-- **Tests:** six Vitest tests for the delivery meter and five PHPUnit tests for the delivery rule
+- **Tests:** ten Vitest tests for the delivery meter and five PHPUnit tests for the delivery rule
 - **Standards:** WordPress coding standards, ESLint and Stylelint
 - **Security:** capability checks, nonces, cleaned input and escaped output, tried against missing
   nonces and accounts without permission

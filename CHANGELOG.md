@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.17.2 (2026-12-29)
+
+### Fixed
+
+- Free delivery meter ignoring tax when the basket shows prices with tax
+
 ## Plugin 0.17.1 (2026-12-29)
 
 ### Fixed
