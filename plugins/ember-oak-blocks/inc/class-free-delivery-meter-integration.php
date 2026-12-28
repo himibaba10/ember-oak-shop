@@ -32,7 +32,7 @@ class Free_Delivery_Meter_Integration implements IntegrationInterface {
 		wp_register_script(
 			'eo-free-delivery-meter',
 			plugins_url( 'build/free-delivery-meter-view/index.js', __DIR__ ),
-			array( ...$asset['dependencies'], 'wc-blocks-checkout' ),
+			array( ...$asset['dependencies'], 'wc-blocks-checkout', 'wc-blocks-data-store' ),
 			$asset['version'],
 			array( 'in_footer' => true )
 		);
