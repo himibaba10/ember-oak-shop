@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.18.0 (2026-12-29)
+
+### Added
+
+- WP-CLI command `wp eo notice` to show, set or clear the shop notice
+
 ## Plugin 0.17.2 (2026-12-29)
 
 ### Fixed
