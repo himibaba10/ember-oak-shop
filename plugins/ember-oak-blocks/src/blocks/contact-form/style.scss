@@ -1,0 +1,138 @@
+.wp-block-ember-oak-contact-form {
+	box-sizing: border-box;
+	padding: var(--wp--preset--spacing--60);
+	background: var(--wp--preset--color--surface-raised);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--lg);
+
+	.eo-contact-form__heading {
+		margin: 0 0 var(--wp--preset--spacing--40);
+		font-size: var(--wp--preset--font-size--heading-small);
+	}
+
+	// Two columns when there is room, one when there is not.
+	.eo-contact-form__fields {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+		gap: var(--wp--preset--spacing--50);
+	}
+
+	.eo-contact-form__field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--20);
+
+		&.is-wide {
+			grid-column: 1 / -1;
+		}
+
+		input,
+		textarea {
+			box-sizing: border-box;
+			width: 100%;
+			min-height: 52px;
+			padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+			font: inherit;
+			color: var(--wp--preset--color--ink);
+			background: var(--wp--preset--color--surface-raised);
+			border: 2px solid var(--wp--preset--color--line-strong);
+			border-radius: var(--wp--preset--border-radius--md);
+
+			&:focus-visible {
+				outline: 2px solid var(--wp--preset--color--focus);
+				outline-offset: 2px;
+			}
+		}
+
+		textarea {
+			min-height: 180px;
+			resize: vertical;
+		}
+	}
+
+	// Moved off the screen instead of display: none, which some bots skip.
+	.eo-contact-form__trap {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.eo-contact-form__label {
+		font-size: var(--wp--preset--font-size--small);
+		font-weight: 700;
+	}
+
+	.eo-contact-form__footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+		margin-top: var(--wp--preset--spacing--50);
+	}
+
+	.eo-contact-form__button {
+		cursor: pointer;
+
+		@media (max-width: 560px) {
+			width: 100%;
+		}
+	}
+
+	.eo-contact-form__note {
+		flex: 1 1 240px;
+		margin: 0;
+		color: var(--wp--preset--color--ink-muted);
+		font-size: var(--wp--preset--font-size--small);
+	}
+
+	.eo-contact-form__alert,
+	.eo-contact-form__success {
+		margin: 0 0 var(--wp--preset--spacing--50);
+		padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+		font-weight: 700;
+		color: var(--wp--preset--color--danger);
+		background: var(--wp--preset--color--danger-soft);
+		border-radius: var(--wp--preset--border-radius--md);
+	}
+
+	.eo-contact-form__success {
+		color: var(--wp--preset--color--success);
+		background: var(--wp--preset--color--success-soft);
+	}
+
+	.eo-contact-form__error {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--small);
+		color: var(--wp--preset--color--danger);
+	}
+
+	.eo-contact-form__field.is-invalid {
+
+		input,
+		textarea {
+			border-color: var(--wp--preset--color--danger);
+		}
+	}
+
+	.eo-contact-form__button[aria-disabled="true"] {
+		opacity: 0.6;
+		cursor: progress;
+	}
+
+	.eo-contact-form__again {
+		padding: 0;
+		font: inherit;
+		color: var(--wp--preset--color--ember-text);
+		text-decoration: underline;
+		background: none;
+		border: 0;
+		cursor: pointer;
+	}
+
+	// Our display rules above must not bring back what is hidden.
+	[hidden] {
+		display: none;
+	}
+}

@@ -1,5 +1,35 @@
 # Changelog
 
+## Plugin 0.23.0 (2026-12-29)
+
+### Added
+
+- Email and Message columns for submissions, and the email on the single view
+
+## Plugin 0.22.0 (2026-12-29)
+
+### Added
+
+- Contact form sends without reloading, with error, sending and success states
+
+## Plugin 0.21.0 (2026-12-29)
+
+### Added
+
+- Endpoint that validates and saves contact messages, with a honeypot
+
+## Plugin 0.20.0 (2026-12-29)
+
+### Added
+
+- Contact Form block (it does not send yet)
+
+## Plugin 0.19.0 (2026-12-29)
+
+### Added
+
+- Private Submissions post type, for administrators only
+
 ## Plugin 0.18.0 (2026-12-29)
 
 ### Added

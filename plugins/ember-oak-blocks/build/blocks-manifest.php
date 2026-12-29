@@ -24,6 +24,71 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'contact-form' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'ember-oak/contact-form',
+		'version' => '0.1.0',
+		'title' => 'Contact Form',
+		'category' => 'widgets',
+		'icon' => 'email',
+		'description' => 'Name, email and message. Messages arrive under Submissions.',
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'multiple' => false,
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'attributes' => array(
+			'heading' => array(
+				'type' => 'string',
+				'default' => 'Send a message',
+				'role' => 'content'
+			),
+			'nameLabel' => array(
+				'type' => 'string',
+				'default' => 'Name',
+				'role' => 'content'
+			),
+			'emailLabel' => array(
+				'type' => 'string',
+				'default' => 'Email address',
+				'role' => 'content'
+			),
+			'messageLabel' => array(
+				'type' => 'string',
+				'default' => 'Message',
+				'role' => 'content'
+			),
+			'buttonText' => array(
+				'type' => 'string',
+				'default' => 'Send message',
+				'role' => 'content'
+			),
+			'successTitle' => array(
+				'type' => 'string',
+				'default' => 'Thank you. Your message is on its way.',
+				'role' => 'content'
+			),
+			'successText' => array(
+				'type' => 'string',
+				'default' => 'We reply within two working days.',
+				'role' => 'content'
+			),
+			'note' => array(
+				'type' => 'string',
+				'default' => 'This is a demo shop, so please don’t send real personal details.',
+				'role' => 'content'
+			)
+		),
+		'textdomain' => 'ember-oak',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php',
+		'viewScriptModule' => 'file:./view.js'
+	),
 	'free-delivery-meter' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
