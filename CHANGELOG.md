@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.24.0 (2026-12-29)
+
+### Added
+
+- Contact form sending limit, and an email to the site owner for each message
+
 ## Plugin 0.23.0 (2026-12-29)
 
 ### Added

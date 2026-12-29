@@ -14,6 +14,7 @@ interface Context {
 	isSent: boolean;
 	isInvalid: boolean;
 	isFailed: boolean;
+	isLimited: boolean;
 	errors: Record< Field, string >;
 	invalid: Record< Field, boolean >;
 }
@@ -48,6 +49,7 @@ store( 'ember-oak/contact', {
 			context.isSending = true;
 			context.isInvalid = false;
 			context.isFailed = false;
+			context.isLimited = false;
 			// Errors from the last try may no longer be true.
 			FIELDS.forEach( ( field ) => {
 				context.errors[ field ] = '';
@@ -78,6 +80,8 @@ store( 'ember-oak/contact', {
 				} else if ( errors ) {
 					context.isInvalid = true;
 					focusSoon( form, '[aria-invalid="true"]' );
+				} else if ( response.status === 429 ) {
+					context.isLimited = true;
 				} else {
 					context.isFailed = true;
 				}

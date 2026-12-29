@@ -25,6 +25,7 @@ $context = array(
 	'isSent'    => false,
 	'isInvalid' => false,
 	'isFailed'  => false,
+	'isLimited' => false,
 	'errors'    => array_fill_keys( array_keys( $fields ), '' ),
 	'invalid'   => array_fill_keys( array_keys( $fields ), false ),
 );
@@ -50,6 +51,8 @@ $context = array(
 
 	<p class="eo-contact-form__alert" role="alert" data-wp-bind--hidden="!context.isInvalid" hidden><?php esc_html_e( 'Please check the fields below.', 'ember-oak' ); ?></p>
 	<p class="eo-contact-form__alert" role="alert" data-wp-bind--hidden="!context.isFailed" hidden><?php esc_html_e( 'Your message didn’t send. Please try again.', 'ember-oak' ); ?></p>
+
+	<p class="eo-contact-form__alert" role="alert" data-wp-bind--hidden="!context.isLimited" hidden><?php esc_html_e( 'You’ve sent several messages. Please try again later.', 'ember-oak' ); ?></p>
 
 	<div class="eo-contact-form__fields">
 		<?php foreach ( $fields as $key => list( $label, $input_type, $autocomplete, $max ) ) : ?>
