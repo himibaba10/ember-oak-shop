@@ -10,7 +10,7 @@
 
 ?>
 <!-- wp:group {"tagName":"section","align":"full","templateLock":"contentOnly","style":{"spacing":{"padding":{"top":"var:preset|spacing|90","bottom":"var:preset|spacing|90"},"blockGap":"40px","margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--90);padding-bottom:var(--wp--preset--spacing--90)">
+<section id="find-your-scent" class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--90);padding-bottom:var(--wp--preset--spacing--90)">
 	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"620px","justifyContent":"left"}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
@@ -36,7 +36,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"var:preset|spacing|40"}}}} -->
-			<p style="padding-top:var(--wp--preset--spacing--40)"><strong><a href="#"><?php esc_html_e( 'Shop woodsmoke', 'ember-oak' ); ?></a></strong></p>
+			<p style="padding-top:var(--wp--preset--spacing--40)"><strong><a href="<?php echo esc_url( home_url( '/product-category/woodsmoke/' ) ); ?>"><?php esc_html_e( 'Shop woodsmoke', 'ember-oak' ); ?></a></strong></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -52,7 +52,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"var:preset|spacing|40"}}}} -->
-			<p style="padding-top:var(--wp--preset--spacing--40)"><strong><a href="#"><?php esc_html_e( 'Shop orchard', 'ember-oak' ); ?></a></strong></p>
+			<p style="padding-top:var(--wp--preset--spacing--40)"><strong><a href="<?php echo esc_url( home_url( '/product-category/orchard/' ) ); ?>"><?php esc_html_e( 'Shop orchard', 'ember-oak' ); ?></a></strong></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -68,7 +68,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"var:preset|spacing|40"}}}} -->
-			<p style="padding-top:var(--wp--preset--spacing--40)"><strong><a href="#"><?php esc_html_e( 'Shop linen', 'ember-oak' ); ?></a></strong></p>
+			<p style="padding-top:var(--wp--preset--spacing--40)"><strong><a href="<?php echo esc_url( home_url( '/product-category/linen/' ) ); ?>"><?php esc_html_e( 'Shop linen', 'ember-oak' ); ?></a></strong></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -84,7 +84,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"var:preset|spacing|40"}}}} -->
-			<p style="padding-top:var(--wp--preset--spacing--40)"><strong><a href="#"><?php esc_html_e( 'Shop citrus peel', 'ember-oak' ); ?></a></strong></p>
+			<p style="padding-top:var(--wp--preset--spacing--40)"><strong><a href="<?php echo esc_url( home_url( '/product-category/citrus-peel/' ) ); ?>"><?php esc_html_e( 'Shop citrus peel', 'ember-oak' ); ?></a></strong></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

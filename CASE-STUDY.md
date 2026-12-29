@@ -112,5 +112,4 @@ SEO scored lower, mainly because the demo is hidden from search engines on purpo
 
 - **Basket and checkout speed.** On my own computer they scored 65 and 47 for performance, where the
   home page scored 61. Most of the script time was in WordPress and WooCommerce files.
-- **Unfinished links.** Some buttons and footer links lead nowhere yet.
 - **Payment testing.** A successful payment is tested; failed and cancelled ones are not.

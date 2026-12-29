@@ -35,12 +35,12 @@
 	<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--60)">
 		<!-- wp:button -->
 		<div class="wp-block-button"><a class="wp-block-button__link wp-element-button"
-				href="#"><?php esc_html_e( 'Shop the autumn collection', 'ember-oak' ); ?></a></div>
+				href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop the autumn collection', 'ember-oak' ); ?></a></div>
 		<!-- /wp:button -->
 
 		<!-- wp:button {"className":"is-style-outline"} -->
 		<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button"
-				href="#"><?php esc_html_e( 'Find your scent', 'ember-oak' ); ?></a></div>
+				href="#find-your-scent"><?php esc_html_e( 'Find your scent', 'ember-oak' ); ?></a></div>
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->

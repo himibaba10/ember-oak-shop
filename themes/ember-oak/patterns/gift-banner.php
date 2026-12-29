@@ -28,7 +28,7 @@
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-on-cream"} -->
-			<div class="wp-block-button is-style-on-cream"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Shop gift sets', 'ember-oak' ); ?></a></div>
+			<div class="wp-block-button is-style-on-cream"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/product-category/gift-sets/' ) ); ?>"><?php esc_html_e( 'Shop gift sets', 'ember-oak' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

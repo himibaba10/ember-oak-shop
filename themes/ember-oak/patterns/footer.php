@@ -37,12 +37,6 @@
 				<!-- wp:list-item -->
 				<li><a href="<?php echo esc_url( eo_get_gift_sets_url() ); ?>"><?php esc_html_e( 'Gift sets', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
-				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Refills', 'ember-oak' ); ?></a></li>
-				<!-- /wp:list-item -->
-				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Sale', 'ember-oak' ); ?></a></li>
-				<!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
 		</div>
@@ -57,16 +51,16 @@
 			<!-- wp:list {"className":"eo-footer__links"} -->
 			<ul class="wp-block-list eo-footer__links">
 				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Delivery', 'ember-oak' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/delivery/' ) ); ?>"><?php esc_html_e( 'Delivery', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Returns', 'ember-oak' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/returns/' ) ); ?>"><?php esc_html_e( 'Returns', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Candle care', 'ember-oak' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/candle-care/' ) ); ?>"><?php esc_html_e( 'Candle care', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Contact', 'ember-oak' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
@@ -83,12 +77,6 @@
 			<ul class="wp-block-list eo-footer__links">
 				<!-- wp:list-item -->
 				<li><a href="<?php echo esc_url( home_url( '/our-story/' ) ); ?>"><?php esc_html_e( 'Our story', 'ember-oak' ); ?></a></li>
-				<!-- /wp:list-item -->
-				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Journal', 'ember-oak' ); ?></a></li>
-				<!-- /wp:list-item -->
-				<!-- wp:list-item -->
-				<li><a href="#"><?php esc_html_e( 'Stockists', 'ember-oak' ); ?></a></li>
 				<!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
