@@ -64,9 +64,12 @@ function eo_email_owner( $name, $email, $message ) {
 		get_option( 'admin_email' ),
 		/* translators: %s: the sender's name. */
 		sprintf( __( 'New message from %s', 'ember-oak' ), $name ),
-		$message . "\n\n" . $name . ' <' . $email . '>',
-		// Pressing Reply writes to the sender, not to the website.
-		array( 'Reply-To: ' . $email )
+		eo_contact_email_html( $name, $email, $message ),
+		array(
+			'Content-Type: text/html; charset=UTF-8',
+			// Pressing Reply writes to the sender, not to the website.
+			'Reply-To: ' . $email,
+		)
 	);
 }
 

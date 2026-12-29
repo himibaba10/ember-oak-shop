@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.25.0 (2026-12-29)
+
+### Changed
+
+- The contact message email is a designed card in the theme's colours
+
 ## Plugin 0.24.0 (2026-12-29)
 
 ### Added

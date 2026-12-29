@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Ember & Oak Blocks
  * Description:       Custom blocks for the Ember & Oak candle shop.
- * Version:           0.24.0
+ * Version:           0.25.0
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Ferdous Ahmed
@@ -19,6 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/checkout-remove.php';
 require_once __DIR__ . '/inc/cli.php';
+require_once __DIR__ . '/inc/contact-email.php';
 require_once __DIR__ . '/inc/contact-endpoint.php';
 require_once __DIR__ . '/inc/delivery.php';
 require_once __DIR__ . '/inc/free-delivery-meter.php';
