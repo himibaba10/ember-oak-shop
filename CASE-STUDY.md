@@ -22,10 +22,11 @@ My goals were:
 ## What I built
 
 - A block theme with templates, patterns and self-hosted fonts
-- Seven blocks, including a Story Card with inner blocks and a Product Highlight that adds to
+- Eight blocks, including a Story Card with inner blocks and a Product Highlight that adds to
   the basket without reloading the page
 - A free delivery meter in the basket
 - An X button to remove items from the checkout summary
+- A contact form that saves each message in the dashboard and emails the owner
 - A shop notice the owner can edit
 - SSLCommerz card payments on the block checkout
 - Sales tax by state, set up with example rates
@@ -43,7 +44,34 @@ An X removes an item from the summary, and SSLCommerz is offered beside cash on 
 
 ![Checkout with sales tax and SSLCommerz](docs/screenshots/checkout.jpg)
 
+### The contact form
+
+A custom block that sends without reloading the page, with its labels and messages editable in the
+editor. I built it without a form plugin, to learn each part.
+
+![Contact page with the form beside quick answers](docs/screenshots/contact.jpg)
+
+- **My own REST endpoint** checks and cleans every field, because anyone can call it without the form.
+- **Messages are stored in a private post type** that only administrators can see, listed with name,
+  email, message and date.
+- **Spam protection:** a hidden honeypot field, and five messages per visitor in ten minutes. It does
+  not use a nonce, because a cached page can hand a visitor an expired one.
+- **Clear states:** an error under each wrong field, a sending state, and what the visitor typed stays
+  if sending fails.
+- **A designed email** in the theme's colours, read from `theme.json`, where Reply writes to the
+  visitor.
+
 ## Problems I solved
+
+### Messages were saved, but the email never arrived
+
+**Problem:** on the live site the form worked, but nothing reached my inbox.
+
+**Cause:** WordPress was handing mail to the server without signing in to a mailbox, so it was not
+delivered.
+
+**Fix:** I sent mail through SMTP with the FluentSMTP plugin and a Gmail app password. Because each
+message is also saved in the dashboard, none would be lost if email failed.
 
 ### A payment gateway that did not support the block checkout
 
@@ -110,6 +138,7 @@ SEO scored lower, mainly because the demo is hidden from search engines on purpo
 
 ## What I would improve
 
+- **The contact form needs JavaScript.** Without it, the form says so instead of sending.
 - **Basket and checkout speed.** On my own computer they scored 65 and 47 for performance, where the
   home page scored 61. Most of the script time was in WordPress and WooCommerce files.
 - **Payment testing.** A successful payment is tested; failed and cancelled ones are not.
