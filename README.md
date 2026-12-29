@@ -5,6 +5,8 @@ Ember & Oak is a fictional brand. This is a learning and portfolio project.
 
 **Live demo:** [gutenberg.reactiveferdous.com/ember-oak](https://gutenberg.reactiveferdous.com/ember-oak/)
 
+**Case study:** [CASE-STUDY.md](CASE-STUDY.md), with screenshots and the problems I solved
+
 ## What is in here
 
 | Folder | What it holds |
@@ -25,6 +27,7 @@ Ember & Oak is a fictional brand. This is a learning and portfolio project.
 | Scent Notes | A product's scent notes, as boxes or one line |
 | Story Card | An arched photo beside your own blocks, on the left or right |
 | Free Delivery Meter | Shows in the basket how much more earns free delivery |
+| Contact Form | Sends without a page reload, with error and success states |
 
 ## Shop features
 
@@ -35,12 +38,17 @@ Ember & Oak is a fictional brand. This is a learning and portfolio project.
 - SSLCommerz payments on the block checkout. Needs the SSLCommerz plugin, and the
   checkout phone field set to required
 - Designed basket, checkout, order received and product templates
+- Contact messages saved under **Submissions**, with a honeypot, a sending limit and a designed
+  email to the site owner
+- The shop notice from the terminal with `wp eo notice`
 
 ## Skills shown
 
 - **Blocks:** `block.json`, dynamic rendering, InnerBlocks, InspectorControls, BlockControls,
   MediaUpload, transforms, variations, deprecations and the Interactivity API
 - **React and data:** TypeScript, `useSelect`, `useDispatch`, `apiFetch`
+- **WordPress and PHP:** a custom post type, my own REST API endpoint, admin columns, transients,
+  HTML email and a WP-CLI command
 - **WooCommerce:** block templates, hooks, checkout filters, Cart inner blocks and the cart data store
 - **Theme:** design tokens in `theme.json`, patterns and custom block bindings
 - **Security:** capability checks, nonces, sanitising input and escaping output
@@ -72,6 +80,9 @@ The built files are committed, so no build step is needed to run the site.
 
 Pages and shop settings live in the database, so they are **not** in this repository.
 Add the blocks to your own pages to see them.
+
+Contact messages are saved even when email is not set up. On a live host, use an SMTP plugin so
+the emails arrive.
 
 ## Develop
 
